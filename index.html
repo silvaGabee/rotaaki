@@ -90,6 +90,19 @@ body[data-t="buscar"] #p-buscar,body[data-t="lista"] #p-lista,body[data-t="mapa"
 .empty .eic .ico{width:28px;height:28px}
 .empty .btn{width:auto;min-height:46px;margin-top:4px;font-size:15px}
 /* lista */
+.qrow{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 8px;margin-top:6px}.qrow .pr{margin-top:0}
+.qrow .each{display:block;font-size:11.5px;color:var(--mut);font-weight:500}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;background:var(--card2);flex:none}
+.qty button{width:40px;height:38px;border:0;background:none;color:var(--ink);font-size:20px;font-weight:600;display:grid;place-items:center;border-radius:11px;line-height:1}
+.qty button:hover{background:var(--line)}.qty button:disabled{opacity:.35;cursor:default;background:none}
+.qty output{min-width:26px;text-align:center;font-weight:700;font-size:15px}
+.ib .qn{font-size:13px;font-weight:700}
+.grp{display:flex;align-items:center;gap:8px;margin:10px 2px 0;font-size:14px;font-weight:700;letter-spacing:-.01em}
+.grp:first-child{margin-top:0}.grp .d{width:10px;height:10px;border-radius:50%;flex:none}.grp .n{color:var(--mut);font-weight:500;font-size:12.5px}
+.grp .ico{width:18px;height:18px;color:var(--gt)}
+.more{border:1.5px dashed var(--line);background:none;color:var(--gt);border-radius:14px;min-height:46px;font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px}
+.more:hover{background:var(--card2)}.more .ico{width:16px;height:16px}
+#mic2{grid-column:1/-1}#mic2.on{background:var(--red);animation:ring 1.2s infinite}
 .lhead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex:none}
 .lhead h2{margin:0;font-size:24px;letter-spacing:-.04em}
 .lhead span{font-size:13px;color:var(--mut)}
@@ -297,7 +310,7 @@ html.rm .sp-name span,html.rm .sp-tag,html.rm .sp-bar,html.rm .sp-logo i{opacity
 <button class="btn s" id="clr" data-i="clr">Limpar lista</button></div>
 </section>
 <section class="panel" id="p-mapa" aria-label="Mapa e rota" data-ia="sMapa">
-<div class="vbar"><button class="btn s" id="vz" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span id="vzl">Guia por voz</span></button><button class="btn s" id="vr" disabled><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg><span data-i="vr">Repetir instruções</span></button><div class="vbox" id="vbox" hidden><button class="btn s" id="vv" type="button" aria-expanded="false" aria-controls="vlist"><span class="vl"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span id="vvl">Voz</span></span><svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="vlist" id="vlist" role="group" hidden></div></div></div>
+<div class="vbar"><button class="btn" id="mic2" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span data-i="mic2">Falar comando</span></button><button class="btn s" id="vz" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span id="vzl">Guia por voz</span></button><button class="btn s" id="vr" disabled><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg><span data-i="vr">Repetir instruções</span></button><div class="vbox" id="vbox" hidden><button class="btn s" id="vv" type="button" aria-expanded="false" aria-controls="vlist"><span class="vl"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span id="vvl">Voz</span></span><svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="vlist" id="vlist" role="group" hidden></div></div></div>
 <div id="guide"></div>
 <div id="how" aria-live="polite"></div>
 <div class="mapcard" id="mapcard"><div class="maphead"><div class="legend" aria-hidden="true"><span><i class="lg-you"></i><span data-i="lgYou">Você está aqui</span></span><span><i class="lg-now"></i><span data-i="lgNow">Próximo trecho</span></span><span><i class="lg-next"></i><span data-i="lgNext">Depois</span></span><span><i class="lg-n">1</i><span data-i="lgStop">Parada</span></span></div><button class="mapx" id="mapx" type="button" aria-pressed="false" aria-label="Ampliar mapa"><svg class="ico grow" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><svg class="ico shrink" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg></button></div>
@@ -592,36 +605,69 @@ const money=v=>"R$ "+(L==="en"?v.toFixed(2):v.toFixed(2).replace(".",","));
 function tab(t){document.body.dataset.t=t;document.querySelectorAll("nav button[data-t]").forEach(b=>b.classList.toggle("on",b.dataset.t===t||(t==="mapa"&&b.dataset.t==="buscar"&&innerWidth>=900)))}
 document.querySelectorAll("nav button[data-t]").forEach(b=>b.onclick=()=>tab(b.dataset.t));
 const inList=p=>list.find(x=>x.p===p);
-/* busca: aceita o nome em qualquer um dos três idiomas */
+/* lista salva no aparelho: volta igual depois de recarregar ou fechar o navegador */
+const LKEY="rotaki-lista";
+function saveList(){try{localStorage.setItem(LKEY,JSON.stringify(list.map(x=>({n:x.p.name,q:x.q||1,d:!!x.done}))))}catch(e){}}
+function loadList(){try{const a=JSON.parse(localStorage.getItem(LKEY)||"[]");list=a.map(o=>{const p=P.find(x=>x.name===o.n);return p&&{p,q:Math.max(1,o.q|0||1),done:!!o.d}}).filter(Boolean)}catch(e){list=[]}}
+function addToList(p,q){q=q||1;const x=inList(p);if(x){x.q=(x.q||1)+q;x.done=false}else list.push({p,q,done:false});bump(p);return inList(p).q}
+/* mais procurados: o que a pessoa mais usa + uma base de itens populares */
+const UKEY="rotaki-uso",BASEPOP=["Pão francês","Leite integral 1 L","Arroz 5 kg","Feijão preto","Café 500 g","Banana prata (kg)","Ovos (dúzia)","Açúcar 1 kg"];
+let uso={};try{uso=JSON.parse(localStorage.getItem(UKEY)||"{}")||{}}catch(e){}
+function bump(p){uso[p.name]=(uso[p.name]||0)+1;try{localStorage.setItem(UKEY,JSON.stringify(uso))}catch(e){}}
+const popular=()=>P.map(p=>[p,(uso[p.name]||0)*10+(BASEPOP.includes(p.name)?8-BASEPOP.indexOf(p.name):0)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,6).map(x=>x[0]);
+/* busca: aceita o nome em qualquer um dos três idiomas; quem começa com o que foi digitado vem primeiro */
 const hay=p=>nm([p.name,p.sec,...(PN[p.name]||[]),...(SECT[p.sec]||[])].join(" "));
 const match=(p,q)=>q.split(/\s+/).every(w=>hay(p).includes(w));
+function rank(p,q){if(!q)return 0;const n=nm(pn(p)),w0=q.split(/\s+/)[0];
+ if(n.startsWith(q))return 0;if(n.split(/\s+/).some(w=>w.startsWith(w0)))return 1;if(n.includes(q))return 2;if(nm(p.name).startsWith(q))return 3;return 4}
+const byName=(a,b)=>pn(a).localeCompare(pn(b),LANGS[L].code);
+const ranked2=(r,q)=>r.slice().sort((a,b)=>rank(a,q)-rank(b,q)||byName(a,b));
+function rowFor(p){const d=document.createElement("div");d.className="row";
+ d.innerHTML=`${sic(p.sec)}<div class="t"><b>${pn(p)}</b><small>${ic("pin")}${trLoc(where(p))}</small><span class="pr">${money(p.pr)}</span></div>`;
+ const a=document.createElement("div"),x=inList(p);a.className="acts";
+ const add=document.createElement("button");add.className="ib"+(x?" on":"");add.innerHTML=x?ic("check")+(x.q>1?'<span class="qn">'+x.q+"</span>":""):ic("plus");
+ add.setAttribute("aria-label",x?t("addMore",pn(p),x.q):t("addTo")+pn(p));
+ add.onclick=()=>{const q=addToList(p);toast(t("addedQ",pn(p),q));renderAll()};
+ const go=document.createElement("button");go.className="ib p";go.innerHTML=t("go")+ic("arrow");go.setAttribute("aria-label",t("goTo")+pn(p));
+ go.onclick=()=>{bump(p);setRoute([p],false,"single")};
+ a.append(add,go);d.appendChild(a);return d}
 function renderRes(){const q=nm($("#q").value.trim()),c=$("#chips");
  const sx=c.scrollLeft;c.innerHTML="";["Todos",...SEC].forEach(s=>{const b=document.createElement("button");b.className="chip"+(s===sec?" on":"");
   const n=P.filter(p=>match(p,q)&&(s==="Todos"||p.sec===s)).length;
   b.innerHTML=(s==="Todos"?"":'<span class="d" style="background:'+SCOL[s]+'"></span>')+"<span></span>"+'<span class="n">'+n+"</span>";b.children[s==="Todos"?0:1].textContent=tsec(s);
-  b.setAttribute("aria-pressed",s===sec);b.onclick=()=>{sec=s;renderRes()};c.appendChild(b)});c.scrollLeft=sx;
- const r=P.filter(p=>match(p,q)&&(sec==="Todos"||p.sec===sec)),o=$("#res");o.innerHTML="";
+  b.setAttribute("aria-pressed",s===sec);b.onclick=()=>{sec=s;renderRes();$("#p-buscar").scrollTop=0};c.appendChild(b)});c.scrollLeft=sx;
+ const o=$("#res");o.innerHTML="";
+ /* tela inicial: mais procurados + cada setor com 3 itens e "ver todos" */
+ if(!q&&sec==="Todos"){$("#rcount").textContent=t("results",P.length);
+  const pop=popular();if(pop.length){o.insertAdjacentHTML("beforeend",'<h3 class="grp">'+ic("tag")+"<span>"+t("popular")+"</span></h3>");pop.forEach(p=>o.appendChild(rowFor(p)))}
+  SEC.forEach(s=>{const items=P.filter(p=>p.sec===s).sort(byName);if(!items.length)return;
+   const h=document.createElement("h3");h.className="grp";h.innerHTML='<span class="d" style="background:'+SCOL[s]+'"></span><span></span><span class="n">'+items.length+"</span>";h.children[1].textContent=tsec(s);o.appendChild(h);
+   items.slice(0,3).forEach(p=>o.appendChild(rowFor(p)));
+   if(items.length>3){const m=document.createElement("button");m.type="button";m.className="more";m.innerHTML="<span></span>"+ic("arrow");m.firstChild.textContent=t("seeAll",items.length,tsec(s).toLowerCase());
+    m.onclick=()=>{sec=s;renderRes();$("#p-buscar").scrollTop=0;const ch=[...$("#chips").children].find(b=>b.getAttribute("aria-pressed")==="true");if(ch)ch.focus()};o.appendChild(m)}});return}
+ const r=ranked2(P.filter(p=>match(p,q)&&(sec==="Todos"||p.sec===sec)),q);
  $("#rcount").textContent=t("results",r.length);
  if(!r.length){o.innerHTML='<div class="empty"><span class="eic">'+ic("cart")+'</span>'+t("none")+'</div>';return}
- r.forEach(p=>{const d=document.createElement("div");d.className="row";
-  d.innerHTML=`${sic(p.sec)}<div class="t"><b>${pn(p)}</b><small>${ic("pin")}${trLoc(where(p))}</small><span class="pr">${money(p.pr)}</span></div>`;
-  const a=document.createElement("div");a.className="acts";
-  const add=document.createElement("button");add.className="ib"+(inList(p)?" on":"");add.innerHTML=ic(inList(p)?"check":"plus");add.setAttribute("aria-label",(inList(p)?t("inList"):t("addTo"))+pn(p));
-  add.onclick=()=>{if(!inList(p)){list.push({p,done:false});toast(t("added",pn(p)))}renderAll()};
-  const go=document.createElement("button");go.className="ib p";go.innerHTML=t("go")+ic("arrow");go.setAttribute("aria-label",t("goTo")+pn(p));
-  go.onclick=()=>{setRoute([p],false,"single")};
-  a.append(add,go);d.appendChild(a);o.appendChild(d)})}
-function renderList(){const o=$("#lst");o.innerHTML="";
+ r.forEach(p=>o.appendChild(rowFor(p)))}
+function renderList(){const o=$("#lst");o.innerHTML="";saveList();
  if(!list.length){o.innerHTML='<div class="empty"><span class="eic">'+ic("cart")+'</span><span>'+t("emptyList")+'</span><button class="btn" type="button">'+ic("plus")+'<span></span></button></div>';
   const eb=o.querySelector(".btn");eb.lastChild.textContent=t("emptyGo");eb.onclick=()=>{tab("buscar");$("#q").focus()}}
- list.forEach((x,i)=>{const d=document.createElement("div");d.className="row"+(x.done?" done":"");
-  const ck=document.createElement("button");ck.className="chk"+(x.done?" on":"");ck.innerHTML=ic("check");ck.setAttribute("aria-label",t("got")+": "+pn(x.p));ck.setAttribute("aria-pressed",x.done);ck.onclick=()=>{x.done=!x.done;if(x.done)pos=at(x.p);renderAll()};
-  d.appendChild(ck);d.insertAdjacentHTML("beforeend",`<div class="t"><b>${pn(x.p)}</b><small>${ic("pin")}${trLoc(x.p.loc)}</small><span class="pr">${money(x.p.pr)}</span></div>`);
+ list.forEach((x,i)=>{const q=x.q||1,d=document.createElement("div");d.className="row"+(x.done?" done":"");
+  const ck=document.createElement("button");ck.className="chk"+(x.done?" on":"");ck.innerHTML=ic("check");ck.setAttribute("aria-label",t("got")+": "+pn(x.p));ck.setAttribute("aria-pressed",x.done);ck.onclick=()=>{x.done=!x.done;if(x.done){pos=at(x.p);buzz(60)}renderAll()};
+  d.appendChild(ck);
+  const tx=document.createElement("div");tx.className="t";
+  tx.innerHTML=`<b>${pn(x.p)}</b><small>${ic("pin")}${trLoc(x.p.loc)}</small><div class="qrow"><span class="pr">${money(x.p.pr*q)}${q>1?'<span class="each">'+t("each",money(x.p.pr))+"</span>":""}</span></div>`;
+  const qy=document.createElement("div");qy.className="qty";qy.setAttribute("role","group");qy.setAttribute("aria-label",t("qtyOf",pn(x.p),q));
+  const mi=document.createElement("button");mi.type="button";mi.textContent="−";mi.disabled=q<=1;mi.setAttribute("aria-label",t("qtyDec",pn(x.p)));
+  const out=document.createElement("output");out.textContent=q;out.setAttribute("aria-live","polite");
+  const pl=document.createElement("button");pl.type="button";pl.textContent="+";pl.setAttribute("aria-label",t("qtyInc",pn(x.p)));
+  const setQ=v=>{x.q=Math.max(1,Math.min(99,v));renderAll();const r2=$("#lst").children[i];if(r2){const b=r2.querySelectorAll(".qty button")[v>q?1:0];if(b&&!b.disabled)b.focus();else{const o2=r2.querySelector(".qty button:not(:disabled)");if(o2)o2.focus()}}};
+  mi.onclick=()=>setQ(q-1);pl.onclick=()=>setQ(q+1);qy.append(mi,out,pl);tx.querySelector(".qrow").appendChild(qy);d.appendChild(tx);
   const rm=document.createElement("button");rm.className="ib";rm.innerHTML=ic("x");rm.setAttribute("aria-label",t("rm")+pn(x.p));rm.onclick=()=>{list.splice(i,1);toast(t("removed",pn(x.p)));renderAll()};
   d.appendChild(rm);o.appendChild(d)});
  const left=list.filter(x=>!x.done),got=list.length-left.length;
  $("#lprog").textContent=list.length?t("prog",got,list.length):"";
- $("#ltot").innerHTML=list.length?`<span>${t("total")}</span><b>${money(list.reduce((s,x)=>s+x.p.pr,0))}</b>`:"";
+ $("#ltot").innerHTML=list.length?`<span>${t("total")}</span><b>${money(list.reduce((s,x)=>s+x.p.pr*(x.q||1),0))}</b>`:"";
  $("#lbarw").hidden=!list.length;$("#lbar").style.width=list.length?(got/list.length*100)+"%":"0";
  $("#route").disabled=!left.length;$("#clr").disabled=!list.length;
  const bd=$("#bd");bd.hidden=!left.length;bd.textContent=left.length}
@@ -697,35 +743,72 @@ function errMsg(c){const https=location.protocol==="https:"||location.hostname==
  if(c==="audio-capture")return t("errAudio");
  if(c==="network")return t("errNet");
  return t("errOther",c)}
+/* comandos falados (pt / en / es), conferidos antes da busca de produto */
+const CMD={help:/\b(ajuda|comandos|help|commands|ayuda)\b/,
+ repeat:/\b(repet\w*|de novo|outra vez|again|otra vez|de nuevo|repite)\b/,
+ add:/\b(adicion\w*|acrescent\w*|coloc\w*|poe|ponha|bota|add|put|anad\w*|agreg\w*|pon)\b/,
+ arrive:/\b(cheguei|chegamos|peguei|achei|i m here|im here|i am here|arrived|got it|found it|llegue|llegamos|lo tengo|lo encontre)\b/,
+ next:/\b(proximo|seguinte|next|siguiente)\b/,
+ left:/\b(o que falta|que falta|minha lista|ler a lista|ler lista|what s left|whats left|my list|read my list|mi lista|leer la lista|que me falta)\b/};
+const ADDW=/^(adicion\w*|acrescent\w*|coloc\w*|poe|ponha|bota|add|put|anad\w*|agreg\w*|pon|lista|list|minha|carrinho|cart|mi|more|mais|mas)$/;
+const NUMS={pt:{um:1,uma:1,dois:2,duas:2,tres:3,quatro:4,cinco:5,seis:6,sete:7,oito:8,nove:9,dez:10},
+ en:{one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10},es:{uno:1,una:1,dos:2,tres:3,cuatro:4,cinco:5,seis:6,siete:7,ocho:8,nueve:9,diez:10}};
+const norm=tx=>" "+nm(tx).replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim()+" ";
+function buzz(p){try{if(navigator.vibrate&&(!navigator.userActivation||navigator.userActivation.hasBeenActive))navigator.vibrate(p)}catch(e){}}
+function reply(msg){toast(msg);say(msg,true)}
+let arriveFn=null;
+function nextItem(){if(route&&route.mode==="list"&&route.ts.length>1){const s0=route.ts.shift();route.ts.push(s0);toast(t("skipped",pn(s0)));renderMap(true);tab("mapa");return}
+ const left=list.filter(x=>!x.done).map(x=>x.p);if(!left.length){reply(list.length?t("cmdAllDone"):t("cmdEmpty"));return}
+ setRoute(left,true,"list")}
+function voiceAdd(tx){const raw=norm(tx).trim().split(" "),nums=NUMS[L];let q=1;
+ const UNIT=/^(g|kg|l|ml|litro|litros|liter|liters|gramas|gramos|grams|quilo|quilos|kilo|kilos)$/;let qi=-1;
+ raw.forEach((w,k)=>{if(qi>=0)return;const v=/^\d+$/.test(w)?+w:nums[w];if(v&&v<=20&&!UNIT.test(raw[k+1]||""))qi=k,q=v});
+ const qw=qi>=0?raw[qi]:null;
+ const w=qwords(tx).filter(x=>!ADDW.test(x)&&x!==qw&&!(qw&&nums[x]));if(!w.length)return false;
+ const all=P.filter(p=>w.every(x=>hay(p).includes(x)));if(!all.length)return false;
+ const r=ranked2(all,w.join(" "));
+ if(r.length>1&&rank(r[0],w.join(" "))===rank(r[1],w.join(" "))){reply(t("cmdWhich",r.length,nameFix(r.slice(0,4).map(pn).join(", "))+(r.length>4?" …":"")));return true}
+ const p=r[0];addToList(p,q);renderAll();reply(nameFix(t("cmdAdded",pn(p),inList(p).q,list.length)));return true}
+function voiceCommand(tx){const n=norm(tx);
+ if(CMD.help.test(n)){reply(t("cmdHelp"));return true}
+ if(CMD.repeat.test(n)){if(lastSay)say(lastSay,true);else reply(t("cmdNoRoute"));return true}
+ if(CMD.add.test(n)&&voiceAdd(tx))return true;
+ if(CMD.arrive.test(n)){if(arriveFn)arriveFn();else reply(t("cmdNoRoute"));return true}
+ if(CMD.next.test(n)){nextItem();return true}
+ if(CMD.left.test(n)){const l=list.filter(x=>!x.done);if(!list.length)reply(t("cmdEmpty"));else if(!l.length)reply(t("cmdAllDone"));
+  else reply(nameFix(t("cmdLeft",l.length,l.map(x=>((x.q||1)>1?(x.q)+" ":"")+pn(x.p)).join(", "))));return true}
+ return false}
 function voiceSearch(alts){
+ for(const tx of alts)if(voiceCommand(tx)){vstat("");return}
  for(const tx of alts){const w=qwords(tx).filter(x=>!CKW.test(x));
   if(wantsCK(tx)&&!(w.length&&P.some(p=>w.every(x=>hay(p).includes(x))))){goCheckout();return}
-  if(!w.length)continue;const r=findAll(w);if(!r.length)continue;
+  if(!w.length)continue;const r0=findAll(w);if(!r0.length)continue;const r=ranked2(r0,w.join(" "));
   sec="Todos";$("#q").value=w.join(" ");renderRes();
-  if(r.length===1){vstat(t("found1",pn(r[0])));setRoute([r[0]],false,"single")}
+  if(r.length===1){vstat(t("found1",pn(r[0])));bump(r[0]);setRoute([r[0]],false,"single")}
   else{vstat(t("foundN",r.length));
    say(t("foundNs",r.length,nameFix(r.slice(0,4).map(pn).join(", ")),r.length>4))}
   return}
  vstat(t("notFound",alts[0]));
  say(t("notFoundS",alts[0]))}
 let rec=null;
-$("#mic").onclick=()=>{const mic=$("#mic");
- if(!SR){vstat(t("nomic"));return}
+function listen(){const mics=[$("#mic"),$("#mic2")];
+ if(!SR){vstat(t("nomic"));reply(t("nomic"));return}
  if(rec){try{rec.stop()}catch(e){}return}
  try{speechSynthesis.cancel()}catch(e){}
  const rc=new SR();rec=rc;rc.lang=LANGS[L].code;rc.interimResults=true;rc.maxAlternatives=3;rc.continuous=false;
  let fin=null,err="";
- rc.onstart=()=>{mic.classList.add("on");mic.setAttribute("aria-label",t("micStop"));vstat(t("listening"))};
+ rc.onstart=()=>{mics.forEach(b=>b.classList.add("on"));$("#mic").setAttribute("aria-label",t("micStop"));vstat(t("listening"));buzz(30)};
  rc.onresult=e=>{const r=e.results[e.results.length-1];
-  if(!r.isFinal){$("#q").value=r[0].transcript;vstat(t("heard",r[0].transcript));return}
+  if(!r.isFinal){vstat(t("heard",r[0].transcript));return}
   fin=Array.from(r).map(a=>a.transcript)};
  rc.onerror=e=>{err=e.error||"erro"};
- rc.onend=()=>{rec=null;mic.classList.remove("on");mic.setAttribute("aria-label",t("mic"));
-  if(fin)voiceSearch(fin);else if(err==="aborted")vstat("");else vstat(err?errMsg(err):t("errNoSpeech"))};
+ rc.onend=()=>{rec=null;mics.forEach(b=>b.classList.remove("on"));$("#mic").setAttribute("aria-label",t("mic"));
+  if(fin)voiceSearch(fin);else if(err==="aborted")vstat("");else{const m=err?errMsg(err):t("errNoSpeech");vstat(m);if(document.body.dataset.t!=="buscar"||innerWidth>=900)toast(m)}};
  try{rc.start()}catch(e){rec=null;vstat(t("micFail"))}}
+$("#mic").onclick=listen;$("#mic2").onclick=listen;
 paintVoice();
 /* ---------- Ir até o caixa (para quem não enxerga: um toque e a voz guia) ---------- */
-function goCheckout(){vstat("");route={ts:[],end:true,mode:"ck"};renderMap(true);tab("mapa")}
+function goCheckout(){vstat("");buzz(40);route={ts:[],end:true,mode:"ck"};renderMap(true);tab("mapa")}
 $("#ckb").onclick=goCheckout;
 document.addEventListener("keydown",e=>{if(e.altKey&&!e.ctrlKey&&!e.metaKey&&(e.key==="c"||e.key==="C")){e.preventDefault();goCheckout()}});
 /* ---------- Camada da rota: desenhada POR CIMA da planta, sem alterar a planta ---------- */
@@ -791,12 +874,12 @@ function relabelMap(){m.querySelectorAll(":scope > g > text").forEach(tx=>{const
 function bigMap(on){const c=$("#mapcard"),b=$("#mapx");c.classList.toggle("full",on);b.setAttribute("aria-pressed",on);b.setAttribute("aria-label",on?t("mapSmall"):t("mapBig"))}
 $("#mapx").onclick=()=>bigMap(!$("#mapcard").classList.contains("full"));
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#mapcard").classList.contains("full"))bigMap(false)});
-function setRoute(ts,end,mode){route={ts:mode==="list"?order(pos,ts):ts,end,mode};renderMap(true);tab("mapa")}
-function renderMap(anim){const g=$("#guide"),st=$("#steps");st.innerHTML="";$("#how").innerHTML="";
+function setRoute(ts,end,mode){buzz(40);route={ts:mode==="list"?order(pos,ts):ts,end,mode};renderMap(true);tab("mapa")}
+function renderMap(anim){const g=$("#guide"),st=$("#steps");st.innerHTML="";$("#how").innerHTML="";arriveFn=null;
  $("#stepsT").hidden=true;
  const card=(small,big,meta,extra)=>`<div class="go"><small>${small}</small><b>${big}</b>${meta?'<div class="m">'+meta+"</div>":""}${extra||""}</div>`;
  const chip=(k,x)=>"<span>"+ic(k)+x+"</span>";
- const arriveBtn=fn=>{const bt=document.createElement("button");bt.className="btn";bt.innerHTML=ic("check")+"<span></span>";bt.lastChild.textContent=t("arrived");bt.onclick=fn;g.firstChild.appendChild(bt)};
+ const arriveBtn=fn=>{const bt=document.createElement("button");bt.className="btn";bt.innerHTML=ic("check")+"<span></span>";bt.lastChild.textContent=t("arrived");arriveFn=()=>{buzz([90,60,90]);arriveFn=null;fn()};bt.onclick=arriveFn;g.firstChild.appendChild(bt)};
  if(!route||(!route.ts.length&&!route.end)){drawRoute([],false);
   g.innerHTML='<div class="idle"><span class="eic">'+ic("walk")+'</span><b>'+t("idleT")+'</b><p>'+t("idle")+'</p><button class="btn s" type="button">'+ic("reg")+'<span></span></button></div>';
   const qb=g.querySelector(".btn");qb.lastChild.textContent=t("ckQuick");qb.onclick=goCheckout;return}
@@ -808,9 +891,9 @@ function renderMap(anim){const g=$("#guide"),st=$("#steps");st.innerHTML="";$("#
    g.innerHTML=card(t("ckS"),t("endB"),chip("pin",t("ckM"))+chip("walk",t("about",d)),left?'<div class="warn">'+ic("alert")+"<span>"+t("ckLeft",left)+"</span></div>":"");
    arriveBtn(()=>{pos={x:CK.x,y:CK.y};route=null;renderMap(false);g.innerHTML=card(t("youArr"),t("ckS"),chip("check",t("bye")));say(t("ckHereS"))});return}
   const msg=nameFix(t("listDone")+human(ins).join(". ")+". "+t("bye"));if(anim)say(msg);else lastSay=msg;paintVoice();g.innerHTML=card(t("endS"),t("endB"),chip("check",t("bye")));return}
- const d=meters(build(pos,[t0],false));
- g.innerHTML=card(route.mode==="list"?t("next",ts.length):t("prod"),pn(t0),chip("pin",trLoc(t0.loc))+chip("walk",t("about",d))+chip("tag",money(t0.pr)));
- const ins=instruct(pos,t0);showHow(ins);const msg=nameFix((route.mode==="list"?t("now"):t("letsgo"))+pn(t0)+". "+trLoc(t0.loc)+". "+human(ins).join(". ")+".");if(anim)say(msg);else lastSay=msg;paintVoice();
+ const d=meters(build(pos,[t0],false)),kq=(inList(t0)||{}).q||1;
+ g.innerHTML=card(route.mode==="list"?t("next",ts.length):t("prod"),pn(t0),chip("pin",trLoc(t0.loc))+chip("walk",t("about",d))+chip("tag",money(t0.pr))+(kq>1?chip("cart",t("takeN",kq)):""));
+ const ins=instruct(pos,t0);showHow(ins);const msg=nameFix((route.mode==="list"?t("now"):t("letsgo"))+pn(t0)+". "+(kq>1?t("takeNs",kq):"")+trLoc(t0.loc)+". "+human(ins).join(". ")+".");if(anim)say(msg);else lastSay=msg;paintVoice();
  arriveBtn(()=>{pos=at(t0);const k=inList(t0);if(k)k.done=true;
   if(route.mode==="list"){const left=list.filter(x=>!x.done).map(x=>x.p);route={ts:order(pos,left),end:true,mode:"list"}}else route={ts:[],end:false,mode:"single"};renderAll();renderMap(true);if(!route.ts.length&&route.mode==="single"){g.innerHTML=card(t("youArr"),pn(t0),chip("check",t("another")))}});
  if(ts.length>1||route.end){$("#stepsT").hidden=false;
@@ -859,10 +942,35 @@ $("#cfgX").onclick=$("#cfgOk").onclick=()=>$("#cfg").close();
 $("#cfg").onclick=e=>{if(e.target===$("#cfg"))$("#cfg").close()};
 $("#cfg").onclose=()=>$("#gear").focus();
 applyCfg();
+Object.assign(T.pt,{popular:"Mais procurados",seeAll:(n,s)=>"Ver todos os "+n+" de "+s,qtyDec:n=>"Diminuir quantidade de "+n,qtyInc:n=>"Aumentar quantidade de "+n,
+ qtyOf:(n,q)=>n+": "+q+(q===1?" unidade":" unidades"),addMore:(n,q)=>"Adicionar mais um: "+n+" (na lista: "+q+")",addedQ:(n,q)=>q>1?n+": agora são "+q+" na lista":n+" foi para a lista",
+ each:v=>v+" cada",takeN:q=>"Pegar "+q,takeNs:q=>"Pegue "+q+" unidades. ",skipped:n=>"Pulei "+n+", fica para depois",mic2:"Falar comando",
+ listening:"Ouvindo… diga um produto ou um comando, como “cheguei” ou “ajuda”.",
+ cmdNoRoute:"Ainda não há uma rota. Busque um produto ou diga próximo item para começar a lista.",cmdEmpty:"Sua lista está vazia. Diga adicionar e o nome do produto.",
+ cmdLeft:(n,s)=>(n===1?"Falta 1 item: ":"Faltam "+n+" itens: ")+s+".",cmdAllDone:"Você já pegou tudo da lista. Diga caixa para ir pagar.",
+ cmdAdded:(n,q,c)=>n+(q>1?", "+q+" unidades,":"")+" na lista. A lista tem "+c+(c===1?" item.":" itens."),cmdWhich:(n,s)=>"Encontrei "+n+" produtos: "+s+". Diga adicionar e o nome completo.",
+ cmdHelp:"Você pode dizer: o nome de um produto; adicionar e o produto, por exemplo, adicionar dois leites; próximo item; cheguei; repetir; o que falta; ou caixa."});
+Object.assign(T.en,{popular:"Most popular",seeAll:(n,s)=>"See all "+n+" in "+s,qtyDec:n=>"Decrease quantity of "+n,qtyInc:n=>"Increase quantity of "+n,
+ qtyOf:(n,q)=>n+": "+q+(q===1?" unit":" units"),addMore:(n,q)=>"Add one more: "+n+" (in your list: "+q+")",addedQ:(n,q)=>q>1?n+": now "+q+" in your list":n+" added to your list",
+ each:v=>v+" each",takeN:q=>"Take "+q,takeNs:q=>"Take "+q+" of them. ",skipped:n=>"Skipped "+n+", we'll come back to it",mic2:"Voice command",
+ listening:"Listening… say a product or a command, like “I'm here” or “help”.",
+ cmdNoRoute:"There's no route yet. Search for a product or say next item to start your list.",cmdEmpty:"Your list is empty. Say add and the product name.",
+ cmdLeft:(n,s)=>"You have "+n+(n===1?" item":" items")+" left: "+s+".",cmdAllDone:"You've got everything on your list. Say checkout to go pay.",
+ cmdAdded:(n,q,c)=>n+(q>1?", "+q+" of them,":"")+" added. Your list has "+c+(c===1?" item.":" items."),cmdWhich:(n,s)=>"I found "+n+" products: "+s+". Say add and the full name.",
+ cmdHelp:"You can say: a product name; add and the product, for example, add two milks; next item; I'm here; repeat; what's left; or checkout."});
+Object.assign(T.es,{popular:"Más buscados",seeAll:(n,s)=>"Ver los "+n+" de "+s,qtyDec:n=>"Disminuir cantidad de "+n,qtyInc:n=>"Aumentar cantidad de "+n,
+ qtyOf:(n,q)=>n+": "+q+(q===1?" unidad":" unidades"),addMore:(n,q)=>"Añadir uno más: "+n+" (en la lista: "+q+")",addedQ:(n,q)=>q>1?n+": ahora hay "+q+" en la lista":n+" se añadió a la lista",
+ each:v=>v+" c/u",takeN:q=>"Tomar "+q,takeNs:q=>"Tome "+q+" unidades. ",skipped:n=>"Salté "+n+", queda para después",mic2:"Comando de voz",
+ listening:"Escuchando… diga un producto o un comando, como “llegué” o “ayuda”.",
+ cmdNoRoute:"Todavía no hay ruta. Busque un producto o diga siguiente para empezar la lista.",cmdEmpty:"Su lista está vacía. Diga añadir y el nombre del producto.",
+ cmdLeft:(n,s)=>(n===1?"Queda 1 artículo: ":"Quedan "+n+" artículos: ")+s+".",cmdAllDone:"Ya tiene todo lo de su lista. Diga caja para ir a pagar.",
+ cmdAdded:(n,q,c)=>n+(q>1?", "+q+" unidades,":"")+" en la lista. La lista tiene "+c+(c===1?" artículo.":" artículos."),cmdWhich:(n,s)=>"Encontré "+n+" productos: "+s+". Diga añadir y el nombre completo.",
+ cmdHelp:"Puede decir: el nombre de un producto; añadir y el producto, por ejemplo, añadir dos leches; siguiente; llegué; repetir; qué falta; o caja."});
 $("#q").oninput=renderRes;
-$("#q").onkeydown=e=>{if(e.key==="Enter"){const v=$("#q").value.trim(),r=P.filter(p=>match(p,nm(v)));if(r[0]){setRoute([r[0]],false,"single");e.target.blur()}else if(v&&wantsCK(v)){goCheckout();e.target.blur()}}};
+$("#q").onkeydown=e=>{if(e.key==="Enter"){const v=$("#q").value.trim(),r=v?ranked2(P.filter(p=>match(p,nm(v))),nm(v)):[];if(r[0])bump(r[0]);if(r[0]){setRoute([r[0]],false,"single");e.target.blur()}else if(v&&wantsCK(v)){goCheckout();e.target.blur()}}};
 $("#route").onclick=()=>setRoute(list.filter(x=>!x.done).map(x=>x.p),true,"list");
 $("#clr").onclick=()=>{list=[];pos=E;route=null;renderAll();renderMap(true)};
+loadList();
 applyLang();renderAll();renderMap(false);
 /* sai da tela de abertura: sozinha depois da animação, ou ao tocar / apertar uma tecla */
 (function(){const sp=$("#splash");if(!sp)return;
