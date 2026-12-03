@@ -103,6 +103,13 @@ body[data-t="buscar"] #p-buscar,body[data-t="lista"] #p-lista,body[data-t="mapa"
 .more{border:1.5px dashed var(--line);background:none;color:var(--gt);border-radius:14px;min-height:46px;font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px}
 .more:hover{background:var(--card2)}.more .ico{width:16px;height:16px}
 #mic2{grid-column:1/-1}#mic2.on{background:var(--red);animation:ring 1.2s infinite}
+.tbtn{margin-left:6px;border:1.5px solid currentColor;background:none;color:inherit;font:inherit;font-weight:700;border-radius:10px;padding:6px 12px;cursor:pointer;flex:none}
+.tbtn:hover{background:rgba(127,127,127,.18)}
+.act2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.act2 .btn{font-size:15px;padding:0 12px}
+.muted{margin:0;color:var(--mut);font-size:14px;line-height:1.5}
+.shtxt{width:100%;border:1px solid var(--line);border-radius:14px;background:var(--card2);color:var(--ink);font:inherit;font-size:14px;padding:12px;resize:vertical;line-height:1.5}
+.shbtns{display:grid;gap:8px}
+.impl{margin:0;padding:12px 14px 12px 32px;display:grid;gap:4px;font-size:15px;background:var(--card2);border:1px solid var(--line);border-radius:14px;max-height:240px;overflow:auto}
 .lhead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex:none}
 .lhead h2{margin:0;font-size:24px;letter-spacing:-.04em}
 .lhead span{font-size:13px;color:var(--mut)}
@@ -293,6 +300,19 @@ html.rm .sp-name span,html.rm .sp-tag,html.rm .sp-bar,html.rm .sp-logo i{opacity
 </div>
 <button type="button" class="btn" id="cfgOk" data-i="done">Pronto</button>
 </div></dialog>
+<dialog class="cfg" id="shd" aria-labelledby="shT"><div class="cfgin">
+<div class="cfgh"><h2 id="shT" data-i="share">Compartilhar lista</h2><button type="button" class="mapx" id="shX" aria-label="Fechar" data-ia="close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<p class="muted" data-i="shareHint">Quem receber pode abrir o link e a lista já aparece no Rotaki.</p>
+<textarea id="shTxt" class="shtxt" rows="8" readonly aria-labelledby="shT"></textarea>
+<div class="shbtns"><button type="button" class="btn" id="shWa"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.2A8.5 8.5 0 1 1 20 11.5z"/></svg><span data-i="shareWa">Enviar pelo WhatsApp</span></button>
+<button type="button" class="btn s" id="shCp"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span data-i="shareCopy">Copiar como texto</span></button>
+<button type="button" class="btn s" id="shMore" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg><span data-i="shareMore">Outros apps</span></button></div>
+</div></dialog>
+<dialog class="cfg" id="imp" aria-labelledby="impT"><div class="cfgin">
+<div class="cfgh"><h2 id="impT" data-i="impT">Lista recebida</h2></div>
+<p class="muted" id="impMsg"></p><ul class="impl" id="impL"></ul>
+<div class="shbtns" id="impB"></div>
+</div></dialog>
 <main>
 <section class="panel" id="p-buscar" aria-label="Buscar produtos" data-ia="sBuscar">
 <div class="hello"><h1 data-i="hello">O que vamos comprar hoje?</h1><p data-i="helloSub"></p></div>
@@ -307,7 +327,7 @@ html.rm .sp-name span,html.rm .sp-tag,html.rm .sp-bar,html.rm .sp-logo i{opacity
 <div class="prog" id="lbarw" hidden><i id="lbar"></i></div>
 <div id="lst" class="cards"></div>
 <div class="actions"><button class="btn" id="route"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.8"/></svg><span data-i="route">Traçar rota da lista</span></button>
-<button class="btn s" id="clr" data-i="clr">Limpar lista</button></div>
+<div class="act2"><button class="btn s" id="shr" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg><span data-i="share">Compartilhar lista</span></button><button class="btn s" id="clr" data-i="clr">Limpar lista</button></div></div>
 </section>
 <section class="panel" id="p-mapa" aria-label="Mapa e rota" data-ia="sMapa">
 <div class="vbar"><button class="btn" id="mic2" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span data-i="mic2">Falar comando</span></button><button class="btn s" id="vz" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span id="vzl">Guia por voz</span></button><button class="btn s" id="vr" disabled><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg><span data-i="vr">Repetir instruções</span></button><div class="vbox" id="vbox" hidden><button class="btn s" id="vv" type="button" aria-expanded="false" aria-controls="vlist"><span class="vl"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span id="vvl">Voz</span></span><svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="vlist" id="vlist" role="group" hidden></div></div></div>
@@ -537,7 +557,19 @@ const IP={pin:'<path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><ci
 const ic=(k,c)=>'<svg class="ico'+(c?" "+c:"")+'" viewBox="0 0 24 24" aria-hidden="true">'+(IP[k]||"")+'</svg>';
 const SCOL={Padaria:"#d9822b",Mercearia:"#8b6cd6",Bebidas:"#2f8fd8","Laticínios":"#1f9fb4",Limpeza:"#5b74d5",Hortifruti:"#2f9e55","Açougue":"#d2504a",Congelados:"#3f8ccc"};
 const sic=s=>'<span class="sic" style="background:'+SCOL[s]+'1f;color:'+SCOL[s]+'">'+ic(s)+'</span>';
-let toastT;function toast(msg){const e=$("#toast");e.innerHTML=ic("check")+"<span></span>";e.lastChild.textContent=msg;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>e.hidden=true,2200)}
+let toastT,undoFn=null;
+function toastOff(){const e=$("#toast");const had=e.contains(document.activeElement);e.hidden=true;undoFn=null;
+ if(had){const f=$("#lst .row button")||$("#route");if(f&&!f.disabled)f.focus()}}
+function toast(msg){const e=$("#toast");undoFn=null;e.onmouseenter=e.onfocusin=e.onmouseleave=e.onfocusout=null;
+ e.innerHTML=ic("check")+"<span></span>";e.lastChild.textContent=msg;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>e.hidden=true,2200)}
+/* aviso com "Desfazer": fica 6 s (ou enquanto o dedo/mouse/foco estiver nele) e também responde a Ctrl+Z */
+function toastUndo(msg,fn){const e=$("#toast");clearTimeout(toastT);
+ e.innerHTML=ic("check")+"<span></span>";e.children[1].textContent=msg;
+ const b=document.createElement("button");b.type="button";b.className="tbtn";b.textContent=t("undo");
+ undoFn=()=>{undoFn=null;clearTimeout(toastT);e.hidden=true;fn()};b.onclick=undoFn;e.appendChild(b);e.hidden=false;
+ const later=ms=>{clearTimeout(toastT);toastT=setTimeout(()=>{if(e.matches(":hover"))later(1500);else toastOff()},ms)};
+ e.onfocusin=e.onfocusout=null;e.onmouseenter=()=>clearTimeout(toastT);e.onmouseleave=()=>later(3000);b.focus();later(6000)}
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&(e.key==="z"||e.key==="Z")&&undoFn&&!/^(INPUT|TEXTAREA)$/.test(e.target.tagName)){e.preventDefault();undoFn()}});
 const t=(k,...a)=>{const v=T[L][k]!==undefined?T[L][k]:T.pt[k];return typeof v==="function"?v(...a):v};
 /* setores, produtos e localizações traduzidos só na exibição (a planta e seus dados ficam intactos) */
 const SECT={Padaria:["Bakery","Panadería"],Mercearia:["Grocery","Despensa"],Bebidas:["Drinks","Bebidas"],"Laticínios":["Dairy","Lácteos"],Limpeza:["Cleaning","Limpieza"],
@@ -663,13 +695,13 @@ function renderList(){const o=$("#lst");o.innerHTML="";saveList();
   const pl=document.createElement("button");pl.type="button";pl.textContent="+";pl.setAttribute("aria-label",t("qtyInc",pn(x.p)));
   const setQ=v=>{x.q=Math.max(1,Math.min(99,v));renderAll();const r2=$("#lst").children[i];if(r2){const b=r2.querySelectorAll(".qty button")[v>q?1:0];if(b&&!b.disabled)b.focus();else{const o2=r2.querySelector(".qty button:not(:disabled)");if(o2)o2.focus()}}};
   mi.onclick=()=>setQ(q-1);pl.onclick=()=>setQ(q+1);qy.append(mi,out,pl);tx.querySelector(".qrow").appendChild(qy);d.appendChild(tx);
-  const rm=document.createElement("button");rm.className="ib";rm.innerHTML=ic("x");rm.setAttribute("aria-label",t("rm")+pn(x.p));rm.onclick=()=>{list.splice(i,1);toast(t("removed",pn(x.p)));renderAll()};
+  const rm=document.createElement("button");rm.className="ib";rm.innerHTML=ic("x");rm.setAttribute("aria-label",t("rm")+pn(x.p));rm.onclick=()=>{const x0=list.splice(i,1)[0];renderAll();toastUndo(t("removed",pn(x0.p)),()=>{const y=inList(x0.p);if(y)y.q=(y.q||1)+(x0.q||1);else list.splice(Math.min(i,list.length),0,x0);renderAll();toast(t("restored",pn(x0.p)))})};
   d.appendChild(rm);o.appendChild(d)});
  const left=list.filter(x=>!x.done),got=list.length-left.length;
  $("#lprog").textContent=list.length?t("prog",got,list.length):"";
  $("#ltot").innerHTML=list.length?`<span>${t("total")}</span><b>${money(list.reduce((s,x)=>s+x.p.pr*(x.q||1),0))}</b>`:"";
  $("#lbarw").hidden=!list.length;$("#lbar").style.width=list.length?(got/list.length*100)+"%":"0";
- $("#route").disabled=!left.length;$("#clr").disabled=!list.length;
+ $("#route").disabled=!left.length;$("#clr").disabled=!list.length;$("#shr").disabled=!list.length;
  const bd=$("#bd");bd.hidden=!left.length;bd.textContent=left.length}
 
 /* ---------- Guia por voz (acessibilidade) ---------- */
@@ -959,7 +991,7 @@ $("#cfgX").onclick=$("#cfgOk").onclick=()=>$("#cfg").close();
 $("#cfg").onclick=e=>{if(e.target===$("#cfg"))$("#cfg").close()};
 $("#cfg").onclose=()=>$("#gear").focus();
 applyCfg();
-Object.assign(T.pt,{popular:"Mais procurados",seeAll:(n,s)=>"Ver todos os "+n+" de "+s,qtyDec:n=>"Diminuir quantidade de "+n,qtyInc:n=>"Aumentar quantidade de "+n,
+Object.assign(T.pt,{undo:"Desfazer",restored:n=>n+" voltou para a lista",cleared:n=>"Lista limpa ("+n+(n===1?" item)":" itens)"),restoredAll:"Lista restaurada",share:"Compartilhar lista",shareHint:"Quem receber pode abrir o link e a lista já aparece no Rotaki.",shareWa:"Enviar pelo WhatsApp",shareCopy:"Copiar como texto",shareMore:"Outros apps",copied:"Lista copiada",copyFail:"Não deu para copiar. Selecione o texto e copie.",listTitle:"Lista de compras",gotMark:"(já peguei)",openIn:"Abrir no Rotaki: ",impT:"Lista recebida",impMsg:n=>"Você recebeu uma lista com "+n+(n===1?" item.":" itens."),impMerge:"Juntar à minha lista",impReplace:"Usar só a lista recebida",impUse:"Usar esta lista",cancel:"Cancelar",impDone:n=>"Lista recebida: "+n+(n===1?" item":" itens"),popular:"Mais procurados",seeAll:(n,s)=>"Ver todos os "+n+" de "+s,qtyDec:n=>"Diminuir quantidade de "+n,qtyInc:n=>"Aumentar quantidade de "+n,
  qtyOf:(n,q)=>n+": "+q+(q===1?" unidade":" unidades"),addMore:(n,q)=>"Adicionar mais um: "+n+" (na lista: "+q+")",addedQ:(n,q)=>q>1?n+": agora são "+q+" na lista":n+" foi para a lista",
  each:v=>v+" cada",takeN:q=>"Pegar "+q,takeNs:q=>"Pegue "+q+" unidades. ",skipped:n=>"Pulei "+n+", fica para depois",mic2:"Falar comando",
  listening:"Ouvindo… diga um produto ou um comando, como “cheguei” ou “ajuda”.",
@@ -967,7 +999,7 @@ Object.assign(T.pt,{popular:"Mais procurados",seeAll:(n,s)=>"Ver todos os "+n+" 
  cmdLeft:(n,s)=>(n===1?"Falta 1 item: ":"Faltam "+n+" itens: ")+s+".",cmdAllDone:"Você já pegou tudo da lista. Diga caixa para ir pagar.",
  cmdAdded:(n,q,c)=>n+(q>1?", "+q+" unidades,":"")+" na lista. A lista tem "+c+(c===1?" item.":" itens."),cmdWhich:(n,s)=>"Encontrei "+n+" produtos: "+s+". Diga adicionar e o nome completo.",
  cmdHelp:"Você pode dizer: o nome de um produto; adicionar e o produto, por exemplo, adicionar dois leites; próximo item; cheguei; repetir; o que falta; ou caixa."});
-Object.assign(T.en,{popular:"Most popular",seeAll:(n,s)=>"See all "+n+" in "+s,qtyDec:n=>"Decrease quantity of "+n,qtyInc:n=>"Increase quantity of "+n,
+Object.assign(T.en,{undo:"Undo",restored:n=>n+" is back on your list",cleared:n=>"List cleared ("+n+(n===1?" item)":" items)"),restoredAll:"List restored",share:"Share list",shareHint:"Whoever gets it can open the link and the list shows up in Rotaki.",shareWa:"Send via WhatsApp",shareCopy:"Copy as text",shareMore:"Other apps",copied:"List copied",copyFail:"Couldn't copy. Select the text and copy it.",listTitle:"Shopping list",gotMark:"(got it)",openIn:"Open in Rotaki: ",impT:"Shared list",impMsg:n=>"You received a list with "+n+(n===1?" item.":" items."),impMerge:"Add to my list",impReplace:"Replace my list",impUse:"Use this list",cancel:"Cancel",impDone:n=>"List received: "+n+(n===1?" item":" items"),popular:"Most popular",seeAll:(n,s)=>"See all "+n+" in "+s,qtyDec:n=>"Decrease quantity of "+n,qtyInc:n=>"Increase quantity of "+n,
  qtyOf:(n,q)=>n+": "+q+(q===1?" unit":" units"),addMore:(n,q)=>"Add one more: "+n+" (in your list: "+q+")",addedQ:(n,q)=>q>1?n+": now "+q+" in your list":n+" added to your list",
  each:v=>v+" each",takeN:q=>"Take "+q,takeNs:q=>"Take "+q+" of them. ",skipped:n=>"Skipped "+n+", we'll come back to it",mic2:"Voice command",
  listening:"Listening… say a product or a command, like “I'm here” or “help”.",
@@ -975,7 +1007,7 @@ Object.assign(T.en,{popular:"Most popular",seeAll:(n,s)=>"See all "+n+" in "+s,q
  cmdLeft:(n,s)=>"You have "+n+(n===1?" item":" items")+" left: "+s+".",cmdAllDone:"You've got everything on your list. Say checkout to go pay.",
  cmdAdded:(n,q,c)=>n+(q>1?", "+q+" of them,":"")+" added. Your list has "+c+(c===1?" item.":" items."),cmdWhich:(n,s)=>"I found "+n+" products: "+s+". Say add and the full name.",
  cmdHelp:"You can say: a product name; add and the product, for example, add two milks; next item; I'm here; repeat; what's left; or checkout."});
-Object.assign(T.es,{popular:"Más buscados",seeAll:(n,s)=>"Ver los "+n+" de "+s,qtyDec:n=>"Disminuir cantidad de "+n,qtyInc:n=>"Aumentar cantidad de "+n,
+Object.assign(T.es,{undo:"Deshacer",restored:n=>n+" volvió a la lista",cleared:n=>"Lista vaciada ("+n+(n===1?" artículo)":" artículos)"),restoredAll:"Lista restaurada",share:"Compartir lista",shareHint:"Quien la reciba puede abrir el enlace y la lista aparece en Rotaki.",shareWa:"Enviar por WhatsApp",shareCopy:"Copiar como texto",shareMore:"Otras apps",copied:"Lista copiada",copyFail:"No se pudo copiar. Seleccione el texto y cópielo.",listTitle:"Lista de compras",gotMark:"(ya lo tengo)",openIn:"Abrir en Rotaki: ",impT:"Lista recibida",impMsg:n=>"Recibió una lista con "+n+(n===1?" artículo.":" artículos."),impMerge:"Juntar con mi lista",impReplace:"Reemplazar mi lista",impUse:"Usar esta lista",cancel:"Cancelar",impDone:n=>"Lista recibida: "+n+(n===1?" artículo":" artículos"),popular:"Más buscados",seeAll:(n,s)=>"Ver los "+n+" de "+s,qtyDec:n=>"Disminuir cantidad de "+n,qtyInc:n=>"Aumentar cantidad de "+n,
  qtyOf:(n,q)=>n+": "+q+(q===1?" unidad":" unidades"),addMore:(n,q)=>"Añadir uno más: "+n+" (en la lista: "+q+")",addedQ:(n,q)=>q>1?n+": ahora hay "+q+" en la lista":n+" se añadió a la lista",
  each:v=>v+" c/u",takeN:q=>"Tomar "+q,takeNs:q=>"Tome "+q+" unidades. ",skipped:n=>"Salté "+n+", queda para después",mic2:"Comando de voz",
  listening:"Escuchando… diga un producto o un comando, como “llegué” o “ayuda”.",
@@ -986,8 +1018,38 @@ Object.assign(T.es,{popular:"Más buscados",seeAll:(n,s)=>"Ver los "+n+" de "+s,
 $("#q").oninput=renderRes;
 $("#q").onkeydown=e=>{if(e.key==="Enter"){const v=$("#q").value.trim(),r=v?ranked2(P.filter(p=>match(p,nm(v))),nm(v)):[];if(r[0])bump(r[0]);if(r[0]){setRoute([r[0]],false,"single");e.target.blur()}else if(v&&wantsCK(v)){goCheckout();e.target.blur()}}};
 $("#route").onclick=()=>setRoute(list.filter(x=>!x.done).map(x=>x.p),true,"list");
-$("#clr").onclick=()=>{list=[];pos=E;route=null;renderAll();renderMap(true)};
+$("#clr").onclick=()=>{const old=list.slice(),oldPos=pos,oldRoute=route;list=[];pos=E;route=null;renderAll();renderMap(true);
+ toastUndo(t("cleared",old.length),()=>{list=old;pos=oldPos;route=oldRoute;renderAll();renderMap(true);tab("lista");toast(t("restoredAll"))})};
+/* ---------- compartilhar a lista: texto + link que abre a mesma lista no Rotaki ---------- */
+const listCode=l=>l.map(x=>P.indexOf(x.p).toString(36)+((x.q||1)>1?"."+x.q:"")).join("-");
+const shareURL=()=>location.origin+location.pathname+"#l="+listCode(list);
+function listText(){const lines=list.map(x=>"- "+((x.q||1)>1?x.q+"x ":"")+pn(x.p)+(x.done?" "+t("gotMark"):""));
+ return t("listTitle")+" (Rotaki)\n"+lines.join("\n")+"\n"+t("total")+": "+money(list.reduce((s,x)=>s+x.p.pr*(x.q||1),0))+"\n\n"+t("openIn")+shareURL()}
+function copyText(txt){const done=()=>{toast(t("copied"));const sp=$("#shCp span");sp.textContent="✓ "+t("copied");clearTimeout(copyText.tm);copyText.tm=setTimeout(()=>sp.textContent=t("shareCopy"),2500)},fail=()=>{const a=$("#shTxt");a.focus();a.select();try{document.execCommand("copy")?done():toast(t("copyFail"))}catch(e){toast(t("copyFail"))}};
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(done,fail);else fail()}
+$("#shr").onclick=()=>{$("#shTxt").value=listText();$("#shMore").hidden=!navigator.share;$("#shd").showModal()};
+$("#shX").onclick=()=>$("#shd").close();
+$("#shd").onclick=e=>{if(e.target===$("#shd"))$("#shd").close()};
+$("#shd").onclose=()=>$("#shr").focus();
+$("#shWa").onclick=()=>{window.open("https://wa.me/?text="+encodeURIComponent(listText()),"_blank","noopener")};
+$("#shCp").onclick=()=>copyText(listText());
+$("#shMore").onclick=()=>{navigator.share({title:t("listTitle"),text:listText()}).catch(()=>{})};
+/* ---------- abrir uma lista recebida pelo link ---------- */
+function readShared(){const m=location.hash.match(/^#l=([0-9a-z.\-]+)$/);if(!m)return null;
+ const it=m[1].split("-").map(c=>{const [a,q]=c.split(".");const p=P[parseInt(a,36)];return p?{p,q:Math.max(1,Math.min(99,+q||1)),done:false}:null}).filter(Boolean);
+ return it.length?it:null}
+function offerShared(){const it=readShared();if(!it)return;const d=$("#imp"),clean=()=>history.replaceState(null,"",location.pathname+location.search);
+ $("#impMsg").textContent=t("impMsg",it.length);const ul=$("#impL");ul.innerHTML="";
+ it.forEach(x=>{const li=document.createElement("li");li.textContent=((x.q>1)?x.q+"x ":"")+pn(x.p);ul.appendChild(li)});
+ const bx=$("#impB");bx.innerHTML="";
+ const mk=(label,cls,fn)=>{const b=document.createElement("button");b.type="button";b.className="btn"+(cls?" "+cls:"");b.textContent=label;b.onclick=()=>{d.close();clean();if(fn)fn()};bx.appendChild(b)};
+ const use=merge=>{if(merge)it.forEach(x=>{const y=inList(x.p);if(y){y.q=(y.q||1)+x.q;y.done=false}else list.push(x)});else{list=it;pos=E;route=null;renderMap(false)}
+  renderAll();tab("lista");toast(t("impDone",it.length))};
+ if(list.length){mk(t("impMerge"),"",()=>use(true));mk(t("impReplace"),"s",()=>use(false))}else mk(t("impUse"),"",()=>use(false));
+ mk(t("cancel"),"s",null);d.oncancel=clean;d.showModal()}
+addEventListener("hashchange",offerShared);
 loadList();
+setTimeout(offerShared,2700);
 applyLang();renderAll();renderMap(false);
 /* sai da tela de abertura: sozinha depois da animação, ou ao tocar / apertar uma tecla */
 (function(){const sp=$("#splash");if(!sp)return;
