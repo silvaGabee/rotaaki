@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rotaki — Guia de compras</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0e874b">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap">
 <style>
 :root{--on:#fff;--bg:#f2f5f3;--card:#fff;--card2:#f6f9f7;--ink:#0f1d17;--mut:#5c6b64;--line:#e2e9e5;--g:#0e874b;--g2:#0a7340;--gt:#0a7340;--gs:#e3f5ea;--red:#c4332b;--shelf:#d7dedb;--map:#fafcfb;--lab:#fff;--labt:#10201a;
@@ -35,7 +39,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;pa
 /* estrutura */
 main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr)}
 .panel{display:none;min-height:0;overflow:auto;padding:18px 16px 24px;flex-direction:column;gap:14px}
-body[data-t="buscar"] #p-buscar,body[data-t="lista"] #p-lista,body[data-t="mapa"] #p-mapa{display:flex}
+body[data-t="buscar"] #p-buscar,body[data-t="lista"] #p-lista,body[data-t="carrinho"] #p-carrinho,body[data-t="mapa"] #p-mapa{display:flex}
 .hello h1{margin:0;font-size:25px;font-weight:700;letter-spacing:-.04em;line-height:1.15}
 .hello p{margin:6px 0 0;color:var(--mut);font-size:14px;line-height:1.5}
 /* busca */
@@ -110,6 +114,20 @@ body[data-t="buscar"] #p-buscar,body[data-t="lista"] #p-lista,body[data-t="mapa"
 .shtxt{width:100%;border:1px solid var(--line);border-radius:14px;background:var(--card2);color:var(--ink);font:inherit;font-size:14px;padding:12px;resize:vertical;line-height:1.5}
 .shbtns{display:grid;gap:8px}
 .impl{margin:0;padding:12px 14px 12px 32px;display:grid;gap:4px;font-size:15px;background:var(--card2);border:1px solid var(--line);border-radius:14px;max-height:240px;overflow:auto}
+.scanbig{min-height:64px;font-size:17px}.scanbig .ico{width:26px;height:26px}
+.code{padding:0 6px 0 14px}.code input{font-size:16px;padding:13px 0;letter-spacing:.03em}.code .ib{height:44px}
+.paycard{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:18px;display:grid;gap:10px;justify-items:center;text-align:center;box-shadow:var(--sh)}
+.paycard small{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--gt)}
+.paycard .num{font-size:46px;letter-spacing:-.03em;line-height:1}
+.paycard p{margin:0;font-size:15px;line-height:1.5}.paycard .tt{font-size:15px;color:var(--mut)}.paycard .tt b{color:var(--ink);font-size:22px}
+.bcode{background:#fff;border-radius:14px;padding:8px;width:100%;max-width:380px;border:1px solid var(--line)}.bcode svg{display:block;width:100%;height:auto}
+.go .bcode{margin-top:14px;border:0}.go p.gp{margin:12px 0 0;font-size:15px;line-height:1.5}
+details.items{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px 14px}
+details.items summary{cursor:pointer;font-weight:600;font-size:14px;min-height:36px;display:flex;align-items:center}
+details.items ul{margin:6px 0 6px;padding-left:18px;display:grid;gap:4px;font-size:14px}
+.scv{width:100%;border-radius:16px;background:#000;aspect-ratio:4/3;object-fit:cover}.scv[hidden]{display:none}
+.sbtns{display:grid;gap:8px}
+#nsBtn.warn{background:var(--red);border-color:var(--red);color:#fff}
 .lhead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex:none}
 .lhead h2{margin:0;font-size:24px;letter-spacing:-.04em}
 .lhead span{font-size:13px;color:var(--mut)}
@@ -179,7 +197,7 @@ body[data-t="buscar"] #p-buscar,body[data-t="lista"] #p-lista,body[data-t="mapa"
 .steps li.ck::before{content:"→";background:var(--gs);color:var(--gt);border-color:var(--g)}
 .steps small{display:block;color:var(--mut);font-weight:400;font-size:12.5px;margin-top:2px}
 /* navegação */
-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--card);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:var(--card);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
 nav button{position:relative;border:0;background:none;color:var(--mut);padding:4px 0;font-size:12px;font-weight:600;display:grid;justify-items:center;align-content:center;gap:4px;min-height:58px;border-radius:14px}
 nav .ic{width:58px;height:32px;border-radius:99px;display:grid;place-items:center;transition:background .2s}
 nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -196,8 +214,8 @@ nav .bd[hidden]{display:none}
  .mapbox svg{max-height:max(340px,calc(100vh - 430px))}
  main{grid-template-columns:440px 1fr}
  #p-mapa{display:flex!important;grid-column:2;grid-row:1;border-left:1px solid var(--line);padding:20px}
- #p-buscar,#p-lista{grid-column:1;grid-row:1;padding:22px 20px 28px}
- nav{grid-template-columns:repeat(3,1fr);max-width:440px;border-right:1px solid var(--line)}nav [data-t="mapa"]{display:none}
+ #p-buscar,#p-lista,#p-carrinho{grid-column:1;grid-row:1;padding:22px 20px 28px}
+ nav{grid-template-columns:repeat(4,1fr);max-width:440px;border-right:1px solid var(--line)}nav [data-t="mapa"]{display:none}
  body[data-t="mapa"] #p-buscar{display:flex}
  .toast{left:220px}
  header{padding:12px 20px}
@@ -288,6 +306,20 @@ html.rm .sp-name span,html.rm .sp-tag,html.rm .sp-bar,html.rm .sp-logo i{opacity
 <div class="sp-bar"><b></b></div>
 </div></div>
 <script>try{var sl=localStorage.getItem("rotaki-idioma")||(navigator.language||"").slice(0,2).toLowerCase();document.getElementById("spTag").textContent={en:"Shopping guide",es:"Guía de compras"}[sl]||"Guia de compras"}catch(e){}</script>
+<script>
+/* fecha a tela de abertura sozinha (mesmo se algo der errado depois) e mostra na tela qualquer erro de carregamento */
+(function(){var sp=document.getElementById("splash"),gone=false;
+ function hide(){if(gone||!sp)return;gone=true;sp.classList.add("out");setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp)},600);removeEventListener("keydown",hide)}
+ window.rotakiHideSplash=hide;
+ var still=false;try{still=document.documentElement.classList.contains("rm")||matchMedia("(prefers-reduced-motion:reduce)").matches}catch(e){}
+ setTimeout(hide,still?700:2600);if(sp)sp.addEventListener("click",hide);addEventListener("keydown",hide);
+ window.rotakiFail=function(msg){hide();var b=document.getElementById("loadErr");
+  if(!b){b=document.createElement("div");b.id="loadErr";b.setAttribute("role","alert");
+   b.style.cssText="position:fixed;left:12px;right:12px;bottom:12px;z-index:200;background:#7a1d17;color:#fff;padding:14px 16px;border-radius:14px;font:14px/1.5 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.35)";
+   (document.body||document.documentElement).appendChild(b)}
+  b.textContent="Algo deu errado ao carregar o Rotaki: "+msg};
+ addEventListener("error",function(e){if(e&&e.message)rotakiFail(e.message+(e.filename?" ("+e.filename.split("/").pop()+":"+e.lineno+")":""))})})();
+</script>
 <header><div class="logo"><i><svg width="16" height="16" viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12 7 2l5 10-5-3z"/></svg></i><span>Rotaki<small data-i="tag">Guia de compras</small></span></div>
 <div class="hr"><div class="store"><span class="live" aria-hidden="true"></span><div><b data-i="store">Supermercado Demo</b><span data-i="cart">Carrinho 07</span> · <span class="demo" data-i="demo">demonstração</span></div></div>
 <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-l="pt" lang="pt-BR" aria-label="Português">PT</button><button type="button" data-l="en" lang="en" aria-label="English">EN</button><button type="button" data-l="es" lang="es" aria-label="Español">ES</button></div><button type="button" class="gear" id="gear" aria-haspopup="dialog" aria-label="Configurações" data-ia="cfg"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1.08 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div></header>
@@ -298,6 +330,12 @@ html.rm .sp-name span,html.rm .sp-tag,html.rm .sp-bar,html.rm .sp-logo i{opacity
 <div><h4 id="tsT" data-i="cfgText">Tamanho do texto</h4><div class="seg" id="tsize" role="group" aria-labelledby="tsT"><button type="button" data-v="n">A<span data-i="tsN">Normal</span></button><button type="button" data-v="l" style="font-size:18px">A<span data-i="tsL">Grande</span></button><button type="button" data-v="x" style="font-size:21px">A<span data-i="tsX">Extra grande</span></button></div></div>
 <label class="sw"><span><b data-i="cfgMotion">Reduzir animações</b><small data-i="cfgMotionS">Desliga os efeitos de movimento.</small></span><input type="checkbox" id="rmov" role="switch"></label>
 </div>
+<div class="cfgsec"><h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16l-1-5H5zM5 10v10h14V10M9 20v-5h6v5"/></svg><span data-i="cfgStore">Loja</span></h3>
+<div class="sbtns"><button type="button" class="btn s" id="nsBtn"><span data-i="newBuy">Nova compra</span></button></div>
+<p class="muted" data-i="newBuyHint">Apaga lista, carrinho e preferências para o próximo cliente.</p>
+<h4 data-i="demoT">Demonstração</h4>
+<div class="sbtns"><button type="button" class="btn s" id="oCx" data-i="openCaixa">Tela do caixa</button><button type="button" class="btn s" id="oCt" data-i="openCatraca">Tela da catraca</button><button type="button" class="btn s" id="oLb" data-i="openLabels">Etiquetas de teste</button></div>
+<p class="muted" data-i="demoHint"></p></div>
 <button type="button" class="btn" id="cfgOk" data-i="done">Pronto</button>
 </div></dialog>
 <dialog class="cfg" id="shd" aria-labelledby="shT"><div class="cfgin">
@@ -312,6 +350,18 @@ html.rm .sp-name span,html.rm .sp-tag,html.rm .sp-bar,html.rm .sp-logo i{opacity
 <div class="cfgh"><h2 id="impT" data-i="impT">Lista recebida</h2></div>
 <p class="muted" id="impMsg"></p><ul class="impl" id="impL"></ul>
 <div class="shbtns" id="impB"></div>
+</div></dialog>
+<dialog class="cfg" id="scd" aria-labelledby="scT"><div class="cfgin">
+<div class="cfgh"><h2 id="scT" data-i="scanT">Ler código de barras</h2><button type="button" class="mapx" id="scX" aria-label="Fechar" data-ia="close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<video id="scv" class="scv" muted playsinline aria-hidden="true" hidden></video>
+<p class="muted" id="scMsg" role="status" aria-live="polite"></p>
+<form class="bar code" id="scForm"><input id="scCode" inputmode="numeric" autocomplete="off" maxlength="13" data-ip="codePh" data-ia="codePh"><button class="ib p" type="submit" data-i="codeAdd">Adicionar</button></form>
+<button type="button" class="btn" id="scOk" data-i="done">Pronto</button>
+</div></dialog>
+<dialog class="cfg" id="idl" aria-labelledby="idlT"><div class="cfgin">
+<div class="cfgh"><h2 id="idlT" data-i="idleQ">Ainda está aí?</h2></div>
+<p class="muted" id="idlMsg"></p>
+<button type="button" class="btn" id="idlOk" data-i="idleKeep">Continuar comprando</button>
 </div></dialog>
 <main>
 <section class="panel" id="p-buscar" aria-label="Buscar produtos" data-ia="sBuscar">
@@ -329,6 +379,10 @@ html.rm .sp-name span,html.rm .sp-tag,html.rm .sp-bar,html.rm .sp-logo i{opacity
 <div class="actions"><button class="btn" id="route"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.8"/></svg><span data-i="route">Traçar rota da lista</span></button>
 <div class="act2"><button class="btn s" id="shr" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg><span data-i="share">Compartilhar lista</span></button><button class="btn s" id="clr" data-i="clr">Limpar lista</button></div></div>
 </section>
+<section class="panel" id="p-carrinho" aria-label="Meu carrinho" data-ia="sCart">
+<div class="lhead"><div><h2 data-i="sCart">Meu carrinho</h2><span id="cprog"></span></div><div class="tl" id="ctot"></div></div>
+<div id="cview" style="display:grid;gap:12px"></div>
+</section>
 <section class="panel" id="p-mapa" aria-label="Mapa e rota" data-ia="sMapa">
 <div class="vbar"><button class="btn" id="mic2" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span data-i="mic2">Falar comando</span></button><button class="btn s" id="vz" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span id="vzl">Guia por voz</span></button><button class="btn s" id="vr" disabled><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg><span data-i="vr">Repetir instruções</span></button><div class="vbox" id="vbox" hidden><button class="btn s" id="vv" type="button" aria-expanded="false" aria-controls="vlist"><span class="vl"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span id="vvl">Voz</span></span><svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="vlist" id="vlist" role="group" hidden></div></div></div>
 <div id="guide"></div>
@@ -344,9 +398,11 @@ html.rm .sp-name span,html.rm .sp-tag,html.rm .sp-bar,html.rm .sp-logo i{opacity
 <nav aria-label="Navegação principal" data-ia="navAria">
 <button data-t="buscar" class="on"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span><span data-i="nBuscar">Buscar</span></button>
 <button data-t="lista"><span class="ic"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></span><span data-i="nLista">Lista</span><span class="bd" id="bd" hidden>0</span></button>
+<button data-t="carrinho"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><path d="M8 8v8M11 8v8M14 8v8M17 8v8"/></svg></span><span data-i="nCart">Carrinho</span><span class="bd" id="cbd" hidden>0</span></button>
 <button data-t="mapa"><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span><span data-i="nMapa">Mapa</span></button>
 <button id="ckb" class="ckb" type="button" aria-label="Ir até o caixa" data-ia="ckAria"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 11h18v9H3z"/><path d="M6 11V5h8v6M7 14.5h2M11 14.5h2M15 14.5h2M7 17.5h10"/></svg></span><span data-i="nCk">Caixa</span></button>
 </nav>
+<script src="rotaki-demo.js" onerror="rotakiFail('o arquivo rotaki-demo.js não foi encontrado. Ele precisa estar na mesma pasta do index.html (o carrinho e o pagamento ficam desligados sem ele).')"></script>
 <script>
 const $=s=>document.querySelector(s),NS="http://www.w3.org/2000/svg";
 const SEC=["Padaria","Mercearia","Bebidas","Laticínios","Limpeza","Hortifruti","Açougue","Congelados"];
@@ -776,7 +832,7 @@ function errMsg(c){const https=location.protocol==="https:"||location.hostname==
  if(c==="network")return t("errNet");
  return t("errOther",c)}
 /* comandos falados (pt / en / es), conferidos antes da busca de produto */
-const CMD={help:/\b(ajuda|comandos|help|commands|ayuda)\b/,
+const CMD={fin:/\b(finalizar|finaliza|fechar a compra|terminei|terminar|finish|finished|done shopping|termine|terminar la compra)\b/,cartq:/\b(carrinho|cart|carrito)\b/,help:/\b(ajuda|comandos|help|commands|ayuda)\b/,
  repeat:/\b(repet\w*|de novo|outra vez|again|otra vez|de nuevo|repite)\b/,
  add:/\b(adicion\w*|acrescent\w*|coloc\w*|poe|ponha|bota|add|put|anad\w*|agreg\w*|pon)\b/,
  arrive:/\b(cheguei|chegamos|peguei|achei|i m here|im here|i am here|arrived|got it|found it|llegue|llegamos|lo tengo|lo encontre)\b/,
@@ -807,6 +863,8 @@ function voiceCommand(tx){const n=norm(tx);
  if(CMD.add.test(n)&&voiceAdd(tx))return true;
  if(CMD.arrive.test(n)){if(arriveFn)arriveFn();else reply(t("cmdNoRoute"));return true}
  if(CMD.next.test(n)){nextItem();return true}
+ if(CMD.fin.test(n)){const st=cartState();if(st==="shop"&&cart.length)finalize();else if(st==="wait")reply(t("waitS",API.get(cartOrder).num));else if(st==="paid")reply(t("paidS"));else reply(t("cartEmptyS"));return true}
+ if(CMD.cartq.test(n)){if(!cart.length)reply(t("cartEmptyS"));else reply(nameFix(t("cartRead",cart.map(x=>(x.q>1?x.q+" ":"")+pn(x.p)).join(", "),money(cartTotal()))));return true}
  if(CMD.left.test(n)){const l=list.filter(x=>!x.done);if(!list.length)reply(t("cmdEmpty"));else if(!l.length)reply(t("cmdAllDone"));
   else reply(nameFix(t("cmdLeft",l.length,l.map(x=>((x.q||1)>1?(x.q)+" ":"")+pn(x.p)).join(", "))));return true}
  return false}
@@ -938,7 +996,8 @@ function renderMap(anim){const g=$("#guide"),st=$("#steps");st.innerHTML="";$("#
   if(route.mode==="ck"){const left=list.filter(x=>!x.done).length,d=meters(build(pos,[],true));
    const msg=nameFix(t("ckGo")+(left?t("ckLeft",left):"")+human(ins).join(". ")+". "+t("bye"));if(anim)say(msg);else lastSay=msg;paintVoice();
    g.innerHTML=card(t("ckS"),t("endB"),chip("pin",t("ckM"))+chip("walk",t("about",d)),left?'<div class="warn">'+ic("alert")+"<span>"+t("ckLeft",left)+"</span></div>":"");
-   arriveBtn(()=>{pos={x:CK.x,y:CK.y};route=null;renderMap(false);g.innerHTML=card(t("youArr"),t("ckS"),chip("check",t("bye")));say(t("ckHereS"))});return}
+   arriveBtn(()=>{pos={x:CK.x,y:CK.y};route=null;renderMap(false);g.innerHTML=card(t("youArr"),t("ckS"),chip("check",t("bye")));say(t("ckHereS"))});
+   if(typeof cart!=="undefined"&&cart.length&&cartState()==="shop"){const fb=document.createElement("button");fb.type="button";fb.className="btn";fb.innerHTML=ic("check")+"<span></span>";fb.lastChild.textContent=t("finBtn",money(cartTotal()));fb.onclick=finalize;g.firstChild.appendChild(fb)}return}
   const msg=nameFix(t("listDone")+human(ins).join(". ")+". "+t("bye"));if(anim)say(msg);else lastSay=msg;paintVoice();g.innerHTML=card(t("endS"),t("endB"),chip("check",t("bye")));return}
  const d=meters(build(pos,[t0],false)),kq=(inList(t0)||{}).q||1;
  g.innerHTML=card(route.mode==="list"?t("next",ts.length):t("prod"),pn(t0),chip("pin",trLoc(t0.loc))+chip("walk",t("about",d))+chip("tag",money(t0.pr))+(kq>1?chip("cart",t("takeN",kq)):""));
@@ -948,7 +1007,7 @@ function renderMap(anim){const g=$("#guide"),st=$("#steps");st.innerHTML="";$("#
  if(ts.length>1||route.end){$("#stepsT").hidden=false;
   ts.forEach((x,i)=>{const l=document.createElement("li");if(!i)l.className="n";l.innerHTML=`<div>${pn(x)}<small>${trLoc(x.loc)} · ${tref(x.ref)}</small></div>`;st.appendChild(l)});
   if(route.end){const l=document.createElement("li");l.className="ck";l.textContent=t("then");st.appendChild(l)}}}
-function renderAll(){renderRes();renderList()}
+function renderAll(){renderRes();renderList();renderCart()}
 /* textos fixos da página no idioma escolhido */
 function applyLang(){document.documentElement.lang=LANGS[L].code;document.title=t("title");
  document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));
@@ -991,7 +1050,21 @@ $("#cfgX").onclick=$("#cfgOk").onclick=()=>$("#cfg").close();
 $("#cfg").onclick=e=>{if(e.target===$("#cfg"))$("#cfg").close()};
 $("#cfg").onclose=()=>$("#gear").focus();
 applyCfg();
-Object.assign(T.pt,{undo:"Desfazer",restored:n=>n+" voltou para a lista",cleared:n=>"Lista limpa ("+n+(n===1?" item)":" itens)"),restoredAll:"Lista restaurada",share:"Compartilhar lista",shareHint:"Quem receber pode abrir o link e a lista já aparece no Rotaki.",shareWa:"Enviar pelo WhatsApp",shareCopy:"Copiar como texto",shareMore:"Outros apps",copied:"Lista copiada",copyFail:"Não deu para copiar. Selecione o texto e copie.",listTitle:"Lista de compras",gotMark:"(já peguei)",openIn:"Abrir no Rotaki: ",impT:"Lista recebida",impMsg:n=>"Você recebeu uma lista com "+n+(n===1?" item.":" itens."),impMerge:"Juntar à minha lista",impReplace:"Usar só a lista recebida",impUse:"Usar esta lista",cancel:"Cancelar",impDone:n=>"Lista recebida: "+n+(n===1?" item":" itens"),popular:"Mais procurados",seeAll:(n,s)=>"Ver todos os "+n+" de "+s,qtyDec:n=>"Diminuir quantidade de "+n,qtyInc:n=>"Aumentar quantidade de "+n,
+Object.assign(T.pt,{nCart:"Carrinho",sCart:"Meu carrinho",cartCount:n=>n+(n===1?" item no carrinho":" itens no carrinho"),scanBtn:"Ler código de barras",codePh:"Ou digite o código (13 números)",codeAdd:"Adicionar",
+ cartEmpty:"Seu carrinho está vazio. Ao colocar um produto no carrinho, leia o código de barras dele.",cartHint:"No fim, você paga no caixa e a catraca libera a sua saída.",finBtn:v=>"Finalizar compra · "+v,
+ cartAdded:(n,q,v)=>n+" no carrinho"+(q>1?", agora "+q+" unidades":"")+". Total: "+v+".",codeBad:"Código inválido. Confira os 13 números.",codeNone:"Produto não encontrado. Peça ajuda a um atendente.",
+ cartLocked:"A compra já foi finalizada. Para mudar, toque em “Voltar a comprar”.",cartRemoved:n=>n+" saiu do carrinho",backShop:"Pode continuar comprando",
+ scanT:"Ler código de barras",scanAim:"Aponte a câmera para o código de barras do produto.",scanNo:"Este aparelho não lê códigos pela câmera. Digite os números que ficam embaixo do código de barras.",scanDenied:"Não consegui usar a câmera. Permita o acesso à câmera ou digite o código.",
+ waitT:"Pague no caixa",waitNum:"Pedido",waitTxt:"Vá até o caixa e mostre este código ao atendente. Dá para pagar em dinheiro, cartão ou PIX.",
+ waitS:n=>"Compra finalizada. Pedido "+n.split("").join(" ")+". Vá até o caixa e mostre o código da tela ao atendente. Diga caixa para eu te levar até lá.",
+ waitRoute:"Ver caminho até o caixa",waitBack:"Voltar a comprar",waitDemo:"Demonstração: simular pagamento no caixa",demoPay:"demonstração",itemsN:n=>"Ver itens ("+n+")",
+ paidT:"Pagamento confirmado",paidB:"Saída liberada",paidTxt:"Mostre este código na catraca de saída, ao lado da entrada.",paidVia:f=>"Pago no caixa ("+f+")",
+ paidS:"Pagamento confirmado. Sua saída está liberada. Siga até a catraca, ao lado da entrada, e mostre o código da tela.",
+ doneT:"Obrigado pela compra!",doneTxt:s=>"Pode deixar o tablet no carrinho. Uma nova compra começa em "+s+" segundos.",doneS:"Obrigado pela compra! Pode deixar o tablet no carrinho.",doneNow:"Começar nova compra agora",
+ cfgStore:"Loja",newBuy:"Nova compra",newBuyConf:"Toque de novo para apagar tudo",newBuyHint:"Apaga lista, carrinho e preferências para o próximo cliente.",demoT:"Demonstração",openCaixa:"Tela do caixa",openCatraca:"Tela da catraca",openLabels:"Etiquetas de teste",
+ demoHint:"Abra as telas no mesmo navegador: nesta demonstração elas conversam entre si.",idleQ:"Ainda está aí?",idleMsg:s=>"Ninguém tocou na tela há alguns minutos. Em "+s+" segundos a lista será apagada para o próximo cliente.",idleKeep:"Continuar comprando",
+ idleSay:"Ainda está aí? Toque na tela para continuar.",cartRead:(s,v)=>"No carrinho: "+s+". Total: "+v+".",cartEmptyS:"Seu carrinho está vazio.",popupBlocked:"O navegador bloqueou a nova janela.",
+ labelsT:"Etiquetas de teste — Rotaki",labelsHint:"Imprima ou abra em outra tela e leia os códigos com o tablet.",labelsPrint:"Imprimir",undo:"Desfazer",restored:n=>n+" voltou para a lista",cleared:n=>"Lista limpa ("+n+(n===1?" item)":" itens)"),restoredAll:"Lista restaurada",share:"Compartilhar lista",shareHint:"Quem receber pode abrir o link e a lista já aparece no Rotaki.",shareWa:"Enviar pelo WhatsApp",shareCopy:"Copiar como texto",shareMore:"Outros apps",copied:"Lista copiada",copyFail:"Não deu para copiar. Selecione o texto e copie.",listTitle:"Lista de compras",gotMark:"(já peguei)",openIn:"Abrir no Rotaki: ",impT:"Lista recebida",impMsg:n=>"Você recebeu uma lista com "+n+(n===1?" item.":" itens."),impMerge:"Juntar à minha lista",impReplace:"Usar só a lista recebida",impUse:"Usar esta lista",cancel:"Cancelar",impDone:n=>"Lista recebida: "+n+(n===1?" item":" itens"),popular:"Mais procurados",seeAll:(n,s)=>"Ver todos os "+n+" de "+s,qtyDec:n=>"Diminuir quantidade de "+n,qtyInc:n=>"Aumentar quantidade de "+n,
  qtyOf:(n,q)=>n+": "+q+(q===1?" unidade":" unidades"),addMore:(n,q)=>"Adicionar mais um: "+n+" (na lista: "+q+")",addedQ:(n,q)=>q>1?n+": agora são "+q+" na lista":n+" foi para a lista",
  each:v=>v+" cada",takeN:q=>"Pegar "+q,takeNs:q=>"Pegue "+q+" unidades. ",skipped:n=>"Pulei "+n+", fica para depois",mic2:"Falar comando",
  listening:"Ouvindo… diga um produto ou um comando, como “cheguei” ou “ajuda”.",
@@ -999,7 +1072,21 @@ Object.assign(T.pt,{undo:"Desfazer",restored:n=>n+" voltou para a lista",cleared
  cmdLeft:(n,s)=>(n===1?"Falta 1 item: ":"Faltam "+n+" itens: ")+s+".",cmdAllDone:"Você já pegou tudo da lista. Diga caixa para ir pagar.",
  cmdAdded:(n,q,c)=>n+(q>1?", "+q+" unidades,":"")+" na lista. A lista tem "+c+(c===1?" item.":" itens."),cmdWhich:(n,s)=>"Encontrei "+n+" produtos: "+s+". Diga adicionar e o nome completo.",
  cmdHelp:"Você pode dizer: o nome de um produto; adicionar e o produto, por exemplo, adicionar dois leites; próximo item; cheguei; repetir; o que falta; ou caixa."});
-Object.assign(T.en,{undo:"Undo",restored:n=>n+" is back on your list",cleared:n=>"List cleared ("+n+(n===1?" item)":" items)"),restoredAll:"List restored",share:"Share list",shareHint:"Whoever gets it can open the link and the list shows up in Rotaki.",shareWa:"Send via WhatsApp",shareCopy:"Copy as text",shareMore:"Other apps",copied:"List copied",copyFail:"Couldn't copy. Select the text and copy it.",listTitle:"Shopping list",gotMark:"(got it)",openIn:"Open in Rotaki: ",impT:"Shared list",impMsg:n=>"You received a list with "+n+(n===1?" item.":" items."),impMerge:"Add to my list",impReplace:"Replace my list",impUse:"Use this list",cancel:"Cancel",impDone:n=>"List received: "+n+(n===1?" item":" items"),popular:"Most popular",seeAll:(n,s)=>"See all "+n+" in "+s,qtyDec:n=>"Decrease quantity of "+n,qtyInc:n=>"Increase quantity of "+n,
+Object.assign(T.en,{nCart:"Cart",sCart:"My cart",cartCount:n=>n+(n===1?" item in your cart":" items in your cart"),scanBtn:"Scan barcode",codePh:"Or type the code (13 digits)",codeAdd:"Add",
+ cartEmpty:"Your cart is empty. When you put a product in the cart, scan its barcode.",cartHint:"At the end, you pay at the checkout and the gate lets you out.",finBtn:v=>"Finish shopping · "+v,
+ cartAdded:(n,q,v)=>n+" in your cart"+(q>1?", now "+q+" of them":"")+". Total: "+v+".",codeBad:"Invalid code. Check the 13 digits.",codeNone:"Product not found. Please ask a staff member.",
+ cartLocked:"Shopping is already finished. To change it, tap “Back to shopping”.",cartRemoved:n=>n+" removed from your cart",backShop:"You can keep shopping",
+ scanT:"Scan barcode",scanAim:"Point the camera at the product's barcode.",scanNo:"This device can't read codes with the camera. Type the numbers under the barcode.",scanDenied:"I couldn't use the camera. Allow camera access or type the code.",
+ waitT:"Pay at the checkout",waitNum:"Order",waitTxt:"Go to the checkout and show this code to the cashier. You can pay with cash, card or PIX.",
+ waitS:n=>"Shopping finished. Order "+n.split("").join(" ")+". Go to the checkout and show the code on the screen to the cashier. Say checkout and I'll take you there.",
+ waitRoute:"Show the way to the checkout",waitBack:"Back to shopping",waitDemo:"Demo: simulate payment at the checkout",demoPay:"demo",itemsN:n=>"See items ("+n+")",
+ paidT:"Payment confirmed",paidB:"Exit open",paidTxt:"Show this code at the exit gate, next to the entrance.",paidVia:f=>"Paid at the checkout ("+f+")",
+ paidS:"Payment confirmed. Your exit is open. Go to the gate next to the entrance and show the code on the screen.",
+ doneT:"Thank you for shopping!",doneTxt:s=>"You can leave the tablet in the cart. A new session starts in "+s+" seconds.",doneS:"Thank you for shopping! You can leave the tablet in the cart.",doneNow:"Start a new session now",
+ cfgStore:"Store",newBuy:"New session",newBuyConf:"Tap again to erase everything",newBuyHint:"Erases the list, cart and preferences for the next customer.",demoT:"Demo",openCaixa:"Checkout screen",openCatraca:"Gate screen",openLabels:"Test labels",
+ demoHint:"Open the screens in the same browser: in this demo they talk to each other.",idleQ:"Are you still there?",idleMsg:s=>"No one has touched the screen for a few minutes. In "+s+" seconds the list will be erased for the next customer.",idleKeep:"Keep shopping",
+ idleSay:"Are you still there? Touch the screen to continue.",cartRead:(s,v)=>"In your cart: "+s+". Total: "+v+".",cartEmptyS:"Your cart is empty.",popupBlocked:"The browser blocked the new window.",
+ labelsT:"Test labels — Rotaki",labelsHint:"Print them or open them on another screen and scan the codes with the tablet.",labelsPrint:"Print",undo:"Undo",restored:n=>n+" is back on your list",cleared:n=>"List cleared ("+n+(n===1?" item)":" items)"),restoredAll:"List restored",share:"Share list",shareHint:"Whoever gets it can open the link and the list shows up in Rotaki.",shareWa:"Send via WhatsApp",shareCopy:"Copy as text",shareMore:"Other apps",copied:"List copied",copyFail:"Couldn't copy. Select the text and copy it.",listTitle:"Shopping list",gotMark:"(got it)",openIn:"Open in Rotaki: ",impT:"Shared list",impMsg:n=>"You received a list with "+n+(n===1?" item.":" items."),impMerge:"Add to my list",impReplace:"Replace my list",impUse:"Use this list",cancel:"Cancel",impDone:n=>"List received: "+n+(n===1?" item":" items"),popular:"Most popular",seeAll:(n,s)=>"See all "+n+" in "+s,qtyDec:n=>"Decrease quantity of "+n,qtyInc:n=>"Increase quantity of "+n,
  qtyOf:(n,q)=>n+": "+q+(q===1?" unit":" units"),addMore:(n,q)=>"Add one more: "+n+" (in your list: "+q+")",addedQ:(n,q)=>q>1?n+": now "+q+" in your list":n+" added to your list",
  each:v=>v+" each",takeN:q=>"Take "+q,takeNs:q=>"Take "+q+" of them. ",skipped:n=>"Skipped "+n+", we'll come back to it",mic2:"Voice command",
  listening:"Listening… say a product or a command, like “I'm here” or “help”.",
@@ -1007,7 +1094,21 @@ Object.assign(T.en,{undo:"Undo",restored:n=>n+" is back on your list",cleared:n=
  cmdLeft:(n,s)=>"You have "+n+(n===1?" item":" items")+" left: "+s+".",cmdAllDone:"You've got everything on your list. Say checkout to go pay.",
  cmdAdded:(n,q,c)=>n+(q>1?", "+q+" of them,":"")+" added. Your list has "+c+(c===1?" item.":" items."),cmdWhich:(n,s)=>"I found "+n+" products: "+s+". Say add and the full name.",
  cmdHelp:"You can say: a product name; add and the product, for example, add two milks; next item; I'm here; repeat; what's left; or checkout."});
-Object.assign(T.es,{undo:"Deshacer",restored:n=>n+" volvió a la lista",cleared:n=>"Lista vaciada ("+n+(n===1?" artículo)":" artículos)"),restoredAll:"Lista restaurada",share:"Compartir lista",shareHint:"Quien la reciba puede abrir el enlace y la lista aparece en Rotaki.",shareWa:"Enviar por WhatsApp",shareCopy:"Copiar como texto",shareMore:"Otras apps",copied:"Lista copiada",copyFail:"No se pudo copiar. Seleccione el texto y cópielo.",listTitle:"Lista de compras",gotMark:"(ya lo tengo)",openIn:"Abrir en Rotaki: ",impT:"Lista recibida",impMsg:n=>"Recibió una lista con "+n+(n===1?" artículo.":" artículos."),impMerge:"Juntar con mi lista",impReplace:"Reemplazar mi lista",impUse:"Usar esta lista",cancel:"Cancelar",impDone:n=>"Lista recibida: "+n+(n===1?" artículo":" artículos"),popular:"Más buscados",seeAll:(n,s)=>"Ver los "+n+" de "+s,qtyDec:n=>"Disminuir cantidad de "+n,qtyInc:n=>"Aumentar cantidad de "+n,
+Object.assign(T.es,{nCart:"Carrito",sCart:"Mi carrito",cartCount:n=>n+(n===1?" artículo en el carrito":" artículos en el carrito"),scanBtn:"Leer código de barras",codePh:"O escriba el código (13 números)",codeAdd:"Añadir",
+ cartEmpty:"Su carrito está vacío. Al poner un producto en el carrito, lea su código de barras.",cartHint:"Al final, paga en la caja y la catraca libera su salida.",finBtn:v=>"Terminar compra · "+v,
+ cartAdded:(n,q,v)=>n+" en el carrito"+(q>1?", ahora "+q+" unidades":"")+". Total: "+v+".",codeBad:"Código inválido. Revise los 13 números.",codeNone:"Producto no encontrado. Pida ayuda a un empleado.",
+ cartLocked:"La compra ya terminó. Para cambiarla, toque “Volver a comprar”.",cartRemoved:n=>n+" salió del carrito",backShop:"Puede seguir comprando",
+ scanT:"Leer código de barras",scanAim:"Apunte la cámara al código de barras del producto.",scanNo:"Este dispositivo no lee códigos con la cámara. Escriba los números debajo del código de barras.",scanDenied:"No pude usar la cámara. Permita el acceso a la cámara o escriba el código.",
+ waitT:"Pague en la caja",waitNum:"Pedido",waitTxt:"Vaya a la caja y muestre este código al cajero. Puede pagar en efectivo, tarjeta o PIX.",
+ waitS:n=>"Compra terminada. Pedido "+n.split("").join(" ")+". Vaya a la caja y muestre el código de la pantalla al cajero. Diga caja y lo llevo hasta allí.",
+ waitRoute:"Ver camino a la caja",waitBack:"Volver a comprar",waitDemo:"Demostración: simular el pago en la caja",demoPay:"demostración",itemsN:n=>"Ver artículos ("+n+")",
+ paidT:"Pago confirmado",paidB:"Salida liberada",paidTxt:"Muestre este código en la catraca de salida, junto a la entrada.",paidVia:f=>"Pagado en la caja ("+f+")",
+ paidS:"Pago confirmado. Su salida está liberada. Vaya a la catraca junto a la entrada y muestre el código de la pantalla.",
+ doneT:"¡Gracias por su compra!",doneTxt:s=>"Puede dejar la tablet en el carrito. Una nueva compra empieza en "+s+" segundos.",doneS:"¡Gracias por su compra! Puede dejar la tablet en el carrito.",doneNow:"Empezar una compra nueva ahora",
+ cfgStore:"Tienda",newBuy:"Compra nueva",newBuyConf:"Toque de nuevo para borrar todo",newBuyHint:"Borra la lista, el carrito y las preferencias para el próximo cliente.",demoT:"Demostración",openCaixa:"Pantalla de la caja",openCatraca:"Pantalla de la catraca",openLabels:"Etiquetas de prueba",
+ demoHint:"Abra las pantallas en el mismo navegador: en esta demostración se comunican entre sí.",idleQ:"¿Sigue ahí?",idleMsg:s=>"Nadie tocó la pantalla en unos minutos. En "+s+" segundos se borrará la lista para el próximo cliente.",idleKeep:"Seguir comprando",
+ idleSay:"¿Sigue ahí? Toque la pantalla para continuar.",cartRead:(s,v)=>"En el carrito: "+s+". Total: "+v+".",cartEmptyS:"Su carrito está vacío.",popupBlocked:"El navegador bloqueó la ventana nueva.",
+ labelsT:"Etiquetas de prueba — Rotaki",labelsHint:"Imprímalas o ábralas en otra pantalla y lea los códigos con la tablet.",labelsPrint:"Imprimir",undo:"Deshacer",restored:n=>n+" volvió a la lista",cleared:n=>"Lista vaciada ("+n+(n===1?" artículo)":" artículos)"),restoredAll:"Lista restaurada",share:"Compartir lista",shareHint:"Quien la reciba puede abrir el enlace y la lista aparece en Rotaki.",shareWa:"Enviar por WhatsApp",shareCopy:"Copiar como texto",shareMore:"Otras apps",copied:"Lista copiada",copyFail:"No se pudo copiar. Seleccione el texto y cópielo.",listTitle:"Lista de compras",gotMark:"(ya lo tengo)",openIn:"Abrir en Rotaki: ",impT:"Lista recibida",impMsg:n=>"Recibió una lista con "+n+(n===1?" artículo.":" artículos."),impMerge:"Juntar con mi lista",impReplace:"Reemplazar mi lista",impUse:"Usar esta lista",cancel:"Cancelar",impDone:n=>"Lista recibida: "+n+(n===1?" artículo":" artículos"),popular:"Más buscados",seeAll:(n,s)=>"Ver los "+n+" de "+s,qtyDec:n=>"Disminuir cantidad de "+n,qtyInc:n=>"Aumentar cantidad de "+n,
  qtyOf:(n,q)=>n+": "+q+(q===1?" unidad":" unidades"),addMore:(n,q)=>"Añadir uno más: "+n+" (en la lista: "+q+")",addedQ:(n,q)=>q>1?n+": ahora hay "+q+" en la lista":n+" se añadió a la lista",
  each:v=>v+" c/u",takeN:q=>"Tomar "+q,takeNs:q=>"Tome "+q+" unidades. ",skipped:n=>"Salté "+n+", queda para después",mic2:"Comando de voz",
  listening:"Escuchando… diga un producto o un comando, como “llegué” o “ayuda”.",
@@ -1015,6 +1116,116 @@ Object.assign(T.es,{undo:"Deshacer",restored:n=>n+" volvió a la lista",cleared:
  cmdLeft:(n,s)=>(n===1?"Queda 1 artículo: ":"Quedan "+n+" artículos: ")+s+".",cmdAllDone:"Ya tiene todo lo de su lista. Diga caja para ir a pagar.",
  cmdAdded:(n,q,c)=>n+(q>1?", "+q+" unidades,":"")+" en la lista. La lista tiene "+c+(c===1?" artículo.":" artículos."),cmdWhich:(n,s)=>"Encontré "+n+" productos: "+s+". Diga añadir y el nombre completo.",
  cmdHelp:"Puede decir: el nombre de un producto; añadir y el producto, por ejemplo, añadir dos leches; siguiente; llegué; repetir; qué falta; o caja."});
+/* ---------- Carrinho "scan & go": o cliente lê o código de cada produto, paga no caixa e a catraca libera a saída ---------- */
+if(!window.Rotaki)window.Rotaki={ean13:d=>String(d),eanOk:()=>false,eanSVG:()=>"",canScan:()=>false,startScanner:()=>Promise.reject(new Error("sem-leitor")),beep(){},money:v=>money(v),
+ API:{onChange(){},all:()=>({}),get:()=>null,create(){throw new Error("rotaki-demo.js ausente")},cancel(){},pay:()=>({ok:false}),exit:()=>({ok:false})}};
+const CART_ID="07",CKEY="rotaki-carrinho",API=Rotaki.API;
+Object.assign(IP,{scan:'<path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><path d="M8 8v8M11 8v8M14 8v8M17 8v8"/>'});
+/* código de barras de teste de cada produto (EAN-13 com prefixo 200, reservado para uso interno da loja) */
+const BC=new Map();P.forEach((p,i)=>{p.bc=Rotaki.ean13("200"+String(i).padStart(9,"0"));BC.set(p.bc,p)});
+let cart=[],cartOrder=null,cartPrev=null,doneTimer=null,scanStop=null;
+function saveCart(){try{localStorage.setItem(CKEY,JSON.stringify({i:cart.map(x=>({n:x.p.name,q:x.q})),o:cartOrder}))}catch(e){}}
+function loadCart(){try{const a=JSON.parse(localStorage.getItem(CKEY)||"{}");cart=(a.i||[]).map(o=>{const p=P.find(x=>x.name===o.n);return p&&{p,q:Math.max(1,o.q|0||1)}}).filter(Boolean);cartOrder=a.o||null}catch(e){cart=[];cartOrder=null}}
+const cartUnits=()=>cart.reduce((s,x)=>s+x.q,0),cartTotal=()=>cart.reduce((s,x)=>s+x.p.pr*x.q,0);
+function cartState(){const o=cartOrder&&API.get(cartOrder);if(!o)return "shop";return {aguardando:"wait",pago:"paid",saiu:"done"}[o.status]||"shop"}
+function scanMsg(m){const d=$("#scd");if(d&&d.open)$("#scMsg").textContent=m}
+function handleCode(raw){const c=String(raw).replace(/\D/g,"");
+ if(!Rotaki.eanOk(c)){Rotaki.beep(false);buzz(200);scanMsg(t("codeBad"));toast(t("codeBad"));return false}
+ const p=BC.get(c);if(!p){Rotaki.beep(false);buzz(200);scanMsg(t("codeNone"));toast(t("codeNone"));return false}
+ return addToCart(p)}
+function addToCart(p){if(cartState()!=="shop"){Rotaki.beep(false);toast(t("cartLocked"));scanMsg(t("cartLocked"));return false}
+ const x=cart.find(y=>y.p===p);if(x)x.q++;else cart.push({p,q:1});bump(p);
+ /* se o produto está na lista, ler o código conta como "peguei" (e como "cheguei", se era a próxima parada) */
+ const li=inList(p);
+ if(li&&!li.done){if(route&&route.mode==="list"&&route.ts[0]===p&&arriveFn)arriveFn();else{li.done=true;if(!route||!route.ts.length)pos=at(p)}}
+ else if(!route||!route.ts.length)pos=at(p);
+ saveCart();renderAll();Rotaki.beep();buzz(50);
+ const msg=t("cartAdded",pn(p),cart.find(y=>y.p===p).q,money(cartTotal()));toast(msg);scanMsg(msg);say(nameFix(msg));return true}
+function rmFromCart(i){const x0=cart.splice(i,1)[0];saveCart();renderAll();
+ toastUndo(t("cartRemoved",pn(x0.p)),()=>{const y=cart.find(z=>z.p===x0.p);if(y)y.q+=x0.q;else cart.splice(Math.min(i,cart.length),0,x0);saveCart();renderAll();tab("carrinho")})}
+function renderCart(){const v=$("#cview");if(!v)return;const o=cartOrder&&API.get(cartOrder);
+ if(cartOrder&&(!o||o.status==="cancelado")){cartOrder=null;saveCart()}
+ const st=cartState(),u=cartUnits();
+ $("#cprog").textContent=u&&st!=="done"?t("cartCount",u):"";$("#ctot").innerHTML=u&&st!=="done"?`<span>${t("total")}</span><b>${money(cartTotal())}</b>`:"";
+ const bd=$("#cbd");bd.hidden=!u||st==="done";bd.textContent=u;v.innerHTML="";
+ if(st==="shop"){
+  v.innerHTML=`<button class="btn scanbig" id="cScan" type="button">${ic("scan")}<span></span></button>
+   <form class="bar code" id="cForm"><input id="cCode" inputmode="numeric" autocomplete="off" maxlength="13"><button class="ib p" type="submit"></button></form><div id="cl" class="cards"></div>`;
+  $("#cScan span").textContent=t("scanBtn");$("#cForm button").textContent=t("codeAdd");const ci=$("#cCode");ci.placeholder=t("codePh");ci.setAttribute("aria-label",t("codePh"));
+  const cl=$("#cl");
+  if(!cart.length)cl.innerHTML='<div class="empty"><span class="eic">'+ic("scan")+"</span><span>"+t("cartEmpty")+"</span></div>";
+  cart.forEach((x,i)=>{const d=document.createElement("div");d.className="row";
+   d.innerHTML=`${sic(x.p.sec)}<div class="t"><b>${pn(x.p)}</b><small>${t("each",money(x.p.pr))}</small><div class="qrow"><span class="pr">${money(x.p.pr*x.q)}</span></div></div>`;
+   const qy=document.createElement("div");qy.className="qty";qy.setAttribute("role","group");qy.setAttribute("aria-label",t("qtyOf",pn(x.p),x.q));
+   const mi=document.createElement("button");mi.type="button";mi.textContent="−";mi.disabled=x.q<=1;mi.setAttribute("aria-label",t("qtyDec",pn(x.p)));
+   const out=document.createElement("output");out.textContent=x.q;
+   const pl=document.createElement("button");pl.type="button";pl.textContent="+";pl.setAttribute("aria-label",t("qtyInc",pn(x.p)));
+   mi.onclick=()=>{x.q--;saveCart();renderAll();const b=$("#cl").children[i];if(b){const f=b.querySelector(".qty button:not(:disabled)");if(f)f.focus()}};
+   pl.onclick=()=>{x.q++;saveCart();renderAll();const b=$("#cl").children[i];if(b)b.querySelectorAll(".qty button")[1].focus()};
+   qy.append(mi,out,pl);d.querySelector(".qrow").appendChild(qy);
+   const rm=document.createElement("button");rm.className="ib";rm.innerHTML=ic("x");rm.setAttribute("aria-label",t("rm")+pn(x.p));rm.onclick=()=>rmFromCart(i);
+   d.appendChild(rm);cl.appendChild(d)});
+  if(cart.length){const fb=document.createElement("button");fb.className="btn";fb.type="button";fb.innerHTML=ic("check")+"<span></span>";fb.lastChild.textContent=t("finBtn",money(cartTotal()));fb.onclick=finalize;v.appendChild(fb)}
+  v.insertAdjacentHTML("beforeend",'<p class="muted"></p>');v.lastChild.textContent=t("cartHint");
+  $("#cScan").onclick=openScanner;
+  $("#cForm").onsubmit=e=>{e.preventDefault();const val=$("#cCode").value;if(handleCode(val)){const n=$("#cCode");if(n)n.focus()}};
+ }else if(st==="wait"){
+  v.innerHTML=`<div class="paycard"><small>${t("waitT")}</small><span class="muted">${t("waitNum")}</span><b class="num">${o.num}</b>
+   <div class="bcode">${Rotaki.eanSVG(o.code,{module:3,height:72,label:t("waitNum")+" "+o.num})}</div><p>${t("waitTxt")}</p><div class="tt">${t("total")}: <b>${money(o.total)}</b></div></div>
+   <details class="items"><summary>${t("itemsN",u)}</summary><ul>${cart.map(x=>"<li>"+(x.q>1?x.q+"x ":"")+pn(x.p)+"</li>").join("")}</ul></details>
+   <div class="sbtns"><button class="btn" id="wR" type="button">${ic("reg")}<span>${t("waitRoute")}</span></button><button class="btn s" id="wB" type="button">${t("waitBack")}</button><button class="more" id="wD" type="button">${t("waitDemo")}</button></div>`;
+  $("#wR").onclick=goCheckout;$("#wB").onclick=()=>{API.cancel(cartOrder);cartOrder=null;cartPrev="shop";saveCart();renderAll();toast(t("backShop"))};
+  $("#wD").onclick=()=>API.pay(cartOrder,t("demoPay"));
+ }else if(st==="paid"){
+  v.innerHTML=`<div class="go"><small>${t("paidT")}</small><b>${t("paidB")}</b><div class="m"><span>${ic("check")}${t("paidVia",o.forma||"")}</span><span>${ic("tag")}${money(o.total)}</span></div>
+   <div class="bcode">${Rotaki.eanSVG(o.code,{module:3,height:72,label:t("paidB")+" "+o.num})}</div><p class="gp">${t("paidTxt")}</p></div>`;
+ }else{
+  v.innerHTML=`<div class="idle"><span class="eic">${ic("check")}</span><b>${t("doneT")}</b><p id="dLeft"></p><button class="btn" id="dNow" type="button">${t("doneNow")}</button></div>`;
+  $("#dNow").onclick=newSession;paintDone()}}
+let doneLeft=20;
+function paintDone(){const e=$("#dLeft");if(e)e.textContent=t("doneTxt",doneLeft)}
+function startDone(){if(doneTimer)return;doneLeft=20;paintDone();doneTimer=setInterval(()=>{doneLeft--;paintDone();if(doneLeft<=0){clearInterval(doneTimer);newSession()}},1000)}
+function finalize(){if(!cart.length||cartState()!=="shop")return;
+ const o=API.create({carrinho:CART_ID,lang:L,itens:cart.map(x=>({n:x.p.name,nl:pn(x.p),q:x.q,pr:x.p.pr})),total:Math.round(cartTotal()*100)/100});
+ cartOrder=o.code;cartPrev="wait";saveCart();renderAll();tab("carrinho");buzz(60);toast(t("waitT"));say(t("waitS",o.num))}
+/* mudanças vindas do caixa e da catraca */
+function onOrders(){const st=cartState();
+ if(st!==cartPrev){if(cartPrev==="wait"&&st==="paid"){Rotaki.beep("yes");buzz([120,80,120]);toast(t("paidB"));say(t("paidS"));tab("carrinho")}
+  if(st==="done"&&cartPrev!=null){Rotaki.beep("yes");say(t("doneS"));tab("carrinho");startDone()}
+  cartPrev=st}
+ renderCart()}
+/* leitor pela câmera */
+async function openScanner(){const d=$("#scd"),v=$("#scv");$("#scMsg").textContent="";$("#scCode").value="";d.showModal();
+ if(!Rotaki.canScan()){v.hidden=true;$("#scMsg").textContent=t("scanNo");$("#scCode").focus();return}
+ v.hidden=false;$("#scMsg").textContent=t("scanAim");
+ try{scanStop=await Rotaki.startScanner(v,c=>handleCode(c))}catch(e){v.hidden=true;$("#scMsg").textContent=t("scanDenied");$("#scCode").focus()}}
+$("#scd").onclose=()=>{if(scanStop){scanStop();scanStop=null}const b=$("#cScan");if(b)b.focus()};
+$("#scX").onclick=$("#scOk").onclick=()=>$("#scd").close();
+$("#scForm").onsubmit=e=>{e.preventDefault();if(handleCode($("#scCode").value))$("#scCode").value="";$("#scCode").focus()};
+/* nova compra: apaga tudo deste cliente (o tablet é da loja) */
+function newSession(){try{if(cartOrder&&cartState()==="wait")API.cancel(cartOrder);
+ ["rotaki-lista","rotaki-carrinho","rotaki-tema","rotaki-texto","rotaki-movimento","rotaki-voz","rotaki-idioma"].forEach(k=>localStorage.removeItem(k))}catch(e){}
+ try{speechSynthesis.cancel()}catch(e){}location.replace(location.pathname)}
+let nsT;$("#nsBtn").onclick=()=>{const b=$("#nsBtn"),sp=b.firstChild;
+ if(b.classList.contains("warn")){newSession();return}
+ b.classList.add("warn");sp.textContent=t("newBuyConf");clearTimeout(nsT);nsT=setTimeout(()=>{b.classList.remove("warn");sp.textContent=t("newBuy")},4000)};
+/* telas de teste */
+const openWin=(u,n)=>{const w=window.open(u,n);if(!w)toast(t("popupBlocked"))};
+$("#oCx").onclick=()=>openWin("caixa.html","rotaki-caixa");$("#oCt").onclick=()=>openWin("catraca.html","rotaki-catraca");
+$("#oLb").onclick=()=>{const w=window.open("","rotaki-etiquetas");if(!w){toast(t("popupBlocked"));return}
+ const cards=P.map(p=>'<div class="lb"><b>'+p.name+"<\/b><span>"+p.sec+" · "+money(p.pr)+"<\/span>"+Rotaki.eanSVG(p.bc,{module:2,height:46})+"<\/div>").join("");
+ w.document.open();w.document.write('<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>'+t("labelsT")+'<\/title><style>body{font-family:system-ui,sans-serif;margin:16px;color:#111;background:#fff}h1{font-size:20px;margin:0 0 4px}p{margin:0 0 12px;color:#555;font-size:14px}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}.lb{border:1px dashed #bbb;border-radius:8px;padding:8px;display:grid;gap:2px;break-inside:avoid;font-size:13px}.lb b{font-size:14px}.lb span{color:#555}.lb svg{width:100%;height:auto;margin-top:4px}button{font:inherit;padding:8px 14px;margin-bottom:12px;cursor:pointer}@media print{button,p{display:none}body{margin:0}}<\/style><\/head><body><h1>'+t("labelsT")+"<\/h1><p>"+t("labelsHint")+'<\/p><button onclick="print()">'+t("labelsPrint")+'<\/button><div class="g">'+cards+"<\/div><\/body><\/html>");w.document.close()};
+/* sem toques por alguns minutos: pergunta se ainda tem alguém e limpa para o próximo cliente */
+const IDLE_MS=180000,ASK_S=30;let lastAct=Date.now(),idleT=null,idleLeft=0;
+["pointerdown","keydown","wheel","touchstart"].forEach(ev=>addEventListener(ev,()=>{lastAct=Date.now()},{passive:true,capture:true}));
+function sessionHasData(){let p=false;try{p=["rotaki-tema","rotaki-texto","rotaki-movimento","rotaki-voz","rotaki-idioma"].some(k=>localStorage.getItem(k)!==null)}catch(e){}return list.length>0||cart.length>0||!!route||p}
+function idleAsk(){const d=$("#idl");idleLeft=ASK_S;const paint=()=>$("#idlMsg").textContent=t("idleMsg",idleLeft);paint();d.showModal();say(t("idleSay"),true);
+ idleT=setInterval(()=>{idleLeft--;paint();if(idleLeft<=0){clearInterval(idleT);idleT=null;d.close();
+  if(cart.length)lastAct=Date.now();else newSession()}},1000)}
+$("#idlOk").onclick=()=>$("#idl").close();
+$("#idl").onclose=()=>{if(idleT){clearInterval(idleT);idleT=null}lastAct=Date.now()};
+setInterval(()=>{if($("#idl").open||document.querySelector("dialog[open]"))return;const st=cartState();
+ if(Date.now()-lastAct>IDLE_MS&&(st==="shop")&&sessionHasData())idleAsk()},5000);
 $("#q").oninput=renderRes;
 $("#q").onkeydown=e=>{if(e.key==="Enter"){const v=$("#q").value.trim(),r=v?ranked2(P.filter(p=>match(p,nm(v))),nm(v)):[];if(r[0])bump(r[0]);if(r[0]){setRoute([r[0]],false,"single");e.target.blur()}else if(v&&wantsCK(v)){goCheckout();e.target.blur()}}};
 $("#route").onclick=()=>setRoute(list.filter(x=>!x.done).map(x=>x.p),true,"list");
@@ -1049,13 +1260,10 @@ function offerShared(){const it=readShared();if(!it)return;const d=$("#imp"),cle
  mk(t("cancel"),"s",null);d.oncancel=clean;d.showModal()}
 addEventListener("hashchange",offerShared);
 loadList();
+loadCart();cartPrev=cartState();API.onChange(onOrders);if(cartPrev==="done")setTimeout(startDone,50);
 setTimeout(offerShared,2700);
 applyLang();renderAll();renderMap(false);
-/* sai da tela de abertura: sozinha depois da animação, ou ao tocar / apertar uma tecla */
-(function(){const sp=$("#splash");if(!sp)return;
- const still=document.documentElement.classList.contains("rm")||matchMedia("(prefers-reduced-motion:reduce)").matches;let gone=false;
- const hide=()=>{if(gone)return;gone=true;sp.classList.add("out");setTimeout(()=>sp.remove(),600);removeEventListener("keydown",hide)};
- setTimeout(hide,still?700:2600);sp.addEventListener("click",hide);addEventListener("keydown",hide)})();
+/* a tela de abertura é fechada pelo script do início da página (window.rotakiHideSplash) */
 </script>
 </body>
 </html>

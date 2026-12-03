@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rotaki — Catraca (demonstração)</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#0b120f;--card:#141e19;--ink:#eaf3ee;--mut:#98aca2;--line:#24332c;--g:#0e874b;--gs:#12301f;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:Sora,system-ui,sans-serif;display:flex;flex-direction:column;transition:background .3s}
+button,input{font-family:inherit}:focus-visible{outline:3px solid #5fd897;outline-offset:2px}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:-.04em}.logo img{width:34px;height:34px}
+.tag{font-size:12px;font-weight:600;color:#5fd897;background:var(--gs);border-radius:99px;padding:4px 10px}
+main{flex:1;display:grid;place-items:center;padding:24px}
+.st{display:grid;justify-items:center;gap:18px;text-align:center;max-width:560px;width:100%}
+.ic{width:140px;height:140px;border-radius:44px;display:grid;place-items:center;background:var(--card);border:2px solid var(--line)}
+.ic svg{width:78px;height:78px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+h1{margin:0;font-size:clamp(30px,6vw,52px);letter-spacing:-.04em;line-height:1.05}
+p{margin:0;color:var(--mut);font-size:18px;line-height:1.5}
+form{display:flex;gap:8px;width:100%}input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:14px;padding:14px;font-size:17px;background:var(--card);color:var(--ink)}
+.btn{min-height:52px;border:0;border-radius:14px;background:var(--g);color:#fff;font-weight:600;font-size:16px;padding:0 18px;cursor:pointer}
+.btn.s{background:var(--card);border:1px solid var(--line);color:var(--ink)}
+video{width:100%;max-width:420px;border-radius:18px;background:#000;aspect-ratio:4/3;object-fit:cover}
+body.ok{background:#0a5c33}body.ok .ic{background:#fff;color:#0a5c33;border-color:#fff}body.ok p{color:#e6fff0}
+body.no{background:#7a1d17}body.no .ic{background:#fff;color:#7a1d17;border-color:#fff}body.no p{color:#ffe9e7}
+.gate{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 14px;border-radius:99px;background:rgba(0,0,0,.25)}
+</style>
+</head>
+<body>
+<header><div class="logo"><img src="favicon.svg" alt="">Rotaki · Catraca de saída</div><span class="tag">Demonstração</span></header>
+<main><div class="st" id="st" role="status" aria-live="assertive"></div></main>
+<script src="rotaki-demo.js"></script>
+<script>
+const {API,money,canScan,startScanner,beep}=Rotaki,$=s=>document.querySelector(s);
+/* textos na língua que o cliente usou no tablet */
+const TX={pt:{ok:"Saída liberada",okS:"Obrigado pela compra! Pode passar.",pend:"Pagamento pendente",pendS:"Este pedido ainda não foi pago. Vá até o caixa.",used:"Código já usado",usedS:"Este pedido já passou pela catraca.",canc:"Pedido cancelado",cancS:"Este pedido foi cancelado. Fale com um atendente.",none:"Código não encontrado",noneS:"Confira o código no tablet ou fale com um atendente."},
+ en:{ok:"Exit open",okS:"Thank you for shopping! You may go through.",pend:"Payment pending",pendS:"This order hasn't been paid yet. Please go to the checkout.",used:"Code already used",usedS:"This order has already gone through the gate.",canc:"Order cancelled",cancS:"This order was cancelled. Please ask a staff member.",none:"Code not found",noneS:"Check the code on the tablet or ask a staff member."},
+ es:{ok:"Salida liberada",okS:"¡Gracias por su compra! Puede pasar.",pend:"Pago pendiente",pendS:"Este pedido aún no fue pagado. Vaya a la caja.",used:"Código ya usado",usedS:"Este pedido ya pasó por la catraca.",canc:"Pedido cancelado",cancS:"Este pedido fue cancelado. Hable con un empleado.",none:"Código no encontrado",noneS:"Revise el código en la tablet o hable con un empleado."}};
+const LANG={pt:"pt-BR",en:"en-US",es:"es-ES"};
+const ICO={wait:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9v6M10 9v6M13 9v6M17 9v6"/>',ok:'<path d="M5 12.5l4.5 4.5L19 7"/>',no:'<path d="M6 6l12 12M18 6 6 18"/>'};
+let stop=null,back=null;
+function speak(t,l){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=LANG[l]||"pt-BR";speechSynthesis.speak(u)}catch(e){}}
+function idle(){document.body.className="";clearTimeout(back);
+ $("#st").innerHTML='<div class="ic">'+svg("wait")+'</div><h1>Mostre o código de saída</h1><p>Aponte a tela do tablet para a câmera ou digite o código do pedido.</p>'+
+  (canScan()?'<video id="v" muted aria-hidden="true"></video>':"")+'<form id="f"><input id="c" inputmode="numeric" autocomplete="off" placeholder="Código do pedido (13 números)" aria-label="Código do pedido"><button class="btn" type="submit">Verificar</button></form>';
+ $("#f").onsubmit=e=>{e.preventDefault();check($("#c").value.replace(/\D/g,""))};$("#c").focus();
+ if(canScan()&&!stop)startScanner($("#v"),check).then(s=>stop=s).catch(()=>{const v=$("#v");if(v)v.remove()})}
+const svg=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+ICO[k]+"</svg>";
+function check(code){if(!code)return;if(stop){stop();stop=null}
+ const r=API.exit(code),o=r.pedido,l=(o&&o.lang)||"pt",T=TX[l]||TX.pt;
+ let k,h,s;if(r.ok){k="ok";h=T.ok;s=T.okS}else if(r.motivo==="aguardando"){k="no";h=T.pend;s=T.pendS}else if(r.motivo==="saiu"){k="no";h=T.used;s=T.usedS}else if(r.motivo==="cancelado"){k="no";h=T.canc;s=T.cancS}else{k="no";h=T.none;s=T.noneS}
+ document.body.className=k;beep(r.ok?"yes":false);speak(h+". "+s,l);
+ $("#st").innerHTML='<div class="ic">'+svg(k)+"</div>"+(r.ok?'<span class="gate">Catraca aberta</span>':"")+"<h1>"+h+"</h1><p>"+s+"</p>"+(o?"<p>Pedido "+o.num+" · Carrinho "+o.carrinho+" · "+money(o.total)+"</p>":"")+'<button class="btn s" id="nx" type="button">Próximo cliente</button>';
+ $("#nx").onclick=idle;back=setTimeout(idle,r.ok?6000:9000)}
+idle();
+</script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rotaki — Caixa (demonstração)</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#f2f5f3;--card:#fff;--card2:#f6f9f7;--ink:#0f1d17;--mut:#5c6b64;--line:#e2e9e5;--g:#0e874b;--g2:#0a7340;--gs:#e3f5ea;--red:#c4332b}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:Sora,system-ui,sans-serif;display:flex;flex-direction:column}
+button,input{font-family:inherit}:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;background:var(--card);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:-.04em}.logo img{width:34px;height:34px}
+.tag{font-size:12px;font-weight:600;color:var(--g2);background:var(--gs);border-radius:99px;padding:4px 10px}
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:16px;padding:16px 20px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto}
+h2{margin:0;font-size:13px;text-transform:uppercase;letter-spacing:.07em;color:var(--mut);font-weight:600}
+form{display:flex;gap:8px}input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font-size:16px;background:var(--card);color:var(--ink)}
+input:focus{border-color:var(--g);outline:0;box-shadow:0 0 0 4px var(--gs)}
+.btn{min-height:48px;border:0;border-radius:14px;background:var(--g);color:#fff;font-weight:600;font-size:15px;padding:0 18px;cursor:pointer}
+.btn:hover{background:var(--g2)}.btn.s{background:var(--card);color:var(--ink);border:1px solid var(--line)}.btn.s:hover{background:var(--card2)}
+.btn:disabled{opacity:.45;cursor:default}
+.ord{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;width:100%;border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:12px 14px;cursor:pointer;color:var(--ink);font-size:14px}
+.ord:hover{border-color:var(--g)}.ord[aria-pressed="true"]{border-color:var(--g);background:var(--gs)}
+.ord b{font-size:18px;letter-spacing:-.02em}.ord small{display:block;color:var(--mut)}
+.empty{color:var(--mut);font-size:14px;text-align:center;padding:24px 8px}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left}th{font-size:12px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+td.n,th.n{text-align:right;white-space:nowrap}
+.tot{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;color:var(--mut)}.tot b{font-size:30px;color:var(--ink);letter-spacing:-.03em}
+.formas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.formas button{min-height:52px;border:1.5px solid var(--line);background:var(--card);border-radius:14px;font-weight:600;font-size:15px;cursor:pointer;color:var(--ink)}
+.formas button[aria-pressed="true"]{border-color:var(--g);background:var(--gs);color:var(--g2)}
+.ok{background:var(--gs);border:1.5px solid var(--g);color:var(--g2);border-radius:16px;padding:14px 16px;font-weight:600}
+.err{background:#fdecea;border:1.5px solid var(--red);color:#8f2019;border-radius:16px;padding:14px 16px;font-weight:600}
+.hint{font-size:13px;color:var(--mut);line-height:1.5;margin:0}
+@media(max-width:760px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="logo"><img src="favicon.svg" alt="">Rotaki · Caixa</div><span class="tag">Demonstração</span></header>
+<main>
+<section class="box" aria-labelledby="t1">
+ <h2 id="t1">Pedidos aguardando pagamento</h2>
+ <form id="f"><input id="code" inputmode="numeric" autocomplete="off" placeholder="Ler ou digitar o código do pedido" aria-label="Código do pedido"><button class="btn" type="submit">Abrir</button></form>
+ <div id="lst" style="display:grid;gap:8px"></div>
+ <p class="hint">O cliente mostra o código de barras do tablet. Um leitor de código USB funciona como teclado: basta ler com o campo acima selecionado.</p>
+</section>
+<section class="box" aria-labelledby="t2" aria-live="polite">
+ <h2 id="t2">Pedido</h2>
+ <div id="det"><div class="empty">Escolha um pedido à esquerda ou leia o código do tablet.</div></div>
+</section>
+</main>
+<script src="rotaki-demo.js"></script>
+<script>
+const {API,money,eanOk}=Rotaki,$=s=>document.querySelector(s);
+let sel=null,forma="Cartão",msg="";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const hora=t=>new Date(t).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
+function render(){const all=Object.values(API.all()),wait=all.filter(o=>o.status==="aguardando").sort((a,b)=>b.criado-a.criado);
+ const l=$("#lst");l.innerHTML=wait.length?"":'<div class="empty">Nenhum pedido aguardando.</div>';
+ wait.forEach(o=>{const b=document.createElement("button");b.className="ord";b.type="button";b.setAttribute("aria-pressed",o.code===sel);
+  b.innerHTML="<span><b>Pedido "+o.num+"</b><small>Carrinho "+esc(o.carrinho)+" · "+hora(o.criado)+" · "+o.itens.reduce((s,x)=>s+x.q,0)+" itens</small></span><b>"+money(o.total)+"</b>";
+  b.onclick=()=>{sel=o.code;msg="";render()};l.appendChild(b)});
+ const d=$("#det"),o=sel&&API.get(sel);
+ if(!o){d.innerHTML='<div class="empty">Escolha um pedido à esquerda ou leia o código do tablet.</div>';return}
+ let h='<div class="tot"><span>Pedido <b style="font-size:22px">'+o.num+"</b> · Carrinho "+esc(o.carrinho)+"</span></div>";
+ h+='<table><thead><tr><th>Produto</th><th class="n">Qtd</th><th class="n">Unit.</th><th class="n">Total</th></tr></thead><tbody>'+
+   o.itens.map(x=>"<tr><td>"+esc(x.n)+'</td><td class="n">'+x.q+'</td><td class="n">'+money(x.pr)+'</td><td class="n">'+money(x.pr*x.q)+"</td></tr>").join("")+"</tbody></table>";
+ h+='<div class="tot"><span>Total a pagar</span><b>'+money(o.total)+"</b></div>";
+ if(o.status==="aguardando"){h+='<div class="formas" role="group" aria-label="Forma de pagamento">'+["Dinheiro","Cartão","PIX"].map(f=>'<button type="button" data-f="'+f+'" aria-pressed="'+(f===forma)+'">'+f+"</button>").join("")+"</div>";
+  h+='<button class="btn" id="pay" type="button">Confirmar pagamento de '+money(o.total)+"</button>"}
+ else if(o.status==="pago")h+='<div class="ok">Pago em '+esc(o.forma||"")+" às "+hora(o.pago)+". A saída do cliente está liberada na catraca.</div>";
+ else if(o.status==="saiu")h+='<div class="ok">Pago e cliente já saiu pela catraca às '+hora(o.saiu)+".</div>";
+ else h+='<div class="err">Este pedido foi cancelado pelo cliente (voltou a comprar).</div>';
+ if(msg)h+=msg;d.innerHTML=h;
+ d.querySelectorAll(".formas button").forEach(b=>b.onclick=()=>{forma=b.dataset.f;render()});
+ const p=$("#pay");if(p)p.onclick=()=>{const r=API.pay(o.code,forma);Rotaki.beep(r.ok?"yes":false);msg=r.ok?"":'<div class="err">Não foi possível confirmar ('+esc(r.motivo)+").</div>";render()}}
+$("#f").onsubmit=e=>{e.preventDefault();const c=$("#code").value.replace(/\D/g,"");$("#code").value="";
+ const all=API.all();let o=all[c]||Object.values(all).find(x=>x.num===c&&x.status==="aguardando");
+ if(!o){sel=null;render();$("#det").insertAdjacentHTML("beforeend",'<div class="err">'+(eanOk(c)||c.length===4?"Pedido não encontrado.":"Código inválido.")+"</div>");Rotaki.beep(false);return}
+ sel=o.code;msg="";render();Rotaki.beep()};
+API.onChange(render);render();$("#code").focus();
+</script>
+</body>
+</html>
