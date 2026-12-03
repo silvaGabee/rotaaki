@@ -6,7 +6,7 @@
 <title>Rotaki — Guia de compras</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap">
 <style>
-:root{--on:#fff;--bg:#f2f5f3;--card:#fff;--card2:#f6f9f7;--ink:#0f1d17;--mut:#5c6b64;--line:#e2e9e5;--g:#12a15a;--g2:#0a7340;--gt:#0a7340;--gs:#e3f5ea;--red:#d2504a;--shelf:#d7dedb;--map:#fafcfb;--lab:#fff;--labt:#10201a;
+:root{--on:#fff;--bg:#f2f5f3;--card:#fff;--card2:#f6f9f7;--ink:#0f1d17;--mut:#5c6b64;--line:#e2e9e5;--g:#0e874b;--g2:#0a7340;--gt:#0a7340;--gs:#e3f5ea;--red:#c4332b;--shelf:#d7dedb;--map:#fafcfb;--lab:#fff;--labt:#10201a;
 --sh:0 1px 2px rgba(15,29,23,.04),0 4px 14px rgba(15,29,23,.05);--sh2:0 12px 28px -8px rgba(10,115,64,.45);
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b120f;--card:#141e19;--card2:#18241e;--ink:#eaf3ee;--mut:#98aca2;--line:#24332c;--gt:#5fd897;--gs:#12301f;--shelf:#2c3a34;--map:#121a16;--lab:#eaf3ee;--labt:#10201a;--sh:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.2);--sh2:0 12px 28px -8px rgba(0,0,0,.6);color-scheme:dark}}
@@ -149,7 +149,7 @@ body[data-t="buscar"] #p-buscar,body[data-t="lista"] #p-lista,body[data-t="mapa"
 .go small{display:block;opacity:.9;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.07em}
 .go b{display:block;font-size:clamp(24px,3.4vw,32px);letter-spacing:-.035em;line-height:1.1;margin:6px 0 2px}
 .go .m{font-size:13px;display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.go .m span{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.17);border-radius:99px;padding:5px 11px}
+.go .m span{display:inline-flex;align-items:center;gap:5px;background:rgba(0,0,0,.18);border-radius:99px;padding:5px 11px}
 .go .m .ico{width:14px;height:14px}
 .go .warn{display:flex;gap:8px;align-items:center;background:rgba(0,0,0,.2);border-radius:12px;padding:9px 12px;font-size:14px;margin-top:10px}
 .go .btn{background:var(--on);color:var(--g2);margin-top:14px;box-shadow:none}.go .btn:hover{background:var(--on);opacity:.92}
@@ -199,11 +199,11 @@ nav .bd[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* temas escolhidos em Configurações */
-:root[data-theme="purple"]{--bg:#110c1b;--card:#1b1428;--card2:#221a32;--ink:#f2ecfb;--mut:#b2a5c8;--line:#33284a;--g:#8b5cf6;--g2:#6d3fe0;--gt:#c4a6ff;--gs:#2b1d48;--map:#17111f;--on:#fff;--red:#ff6b6b;--sh:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.2);--sh2:0 12px 28px -8px rgba(0,0,0,.6);color-scheme:dark}
-:root[data-theme="ocean"]{--bg:#0a111f;--card:#111a2d;--card2:#172339;--ink:#e8eefb;--mut:#9aabc8;--line:#23304d;--g:#3b82f6;--g2:#2563eb;--gt:#8db8ff;--gs:#13254a;--map:#0f1729;--on:#fff;--red:#ff6b6b;--sh:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.2);--sh2:0 12px 28px -8px rgba(0,0,0,.6);color-scheme:dark}
-:root[data-theme="lavender"]{--bg:#f4f1fb;--card:#ffffff;--card2:#f8f6fd;--ink:#211a32;--mut:#665b7d;--line:#e5ddf3;--g:#7c4dff;--g2:#5b2fd6;--gt:#5b2fd6;--gs:#eee6ff;--map:#fbfaff;--on:#fff;--red:#d2504a;--sh:0 1px 2px rgba(15,29,23,.04),0 4px 14px rgba(15,29,23,.05);--sh2:0 12px 28px -8px rgba(15,29,23,.35);color-scheme:light}
-:root[data-theme="sepia"]{--bg:#f3eadb;--card:#fbf6ec;--card2:#f4ead8;--ink:#3a2e21;--mut:#75664f;--line:#e3d5bd;--g:#b8621b;--g2:#934c10;--gt:#8a4710;--gs:#f4e1c6;--map:#fbf6ec;--on:#fff;--red:#c0392b;--sh:0 1px 2px rgba(15,29,23,.04),0 4px 14px rgba(15,29,23,.05);--sh2:0 12px 28px -8px rgba(15,29,23,.35);color-scheme:light}
-:root[data-theme="contrast"]{--bg:#000000;--card:#000000;--card2:#111111;--ink:#ffffff;--mut:#f2f2f2;--line:#ffffff;--g:#ffd400;--g2:#ffe14d;--gt:#ffd400;--gs:#332b00;--map:#000000;--on:#000;--red:#ff6b6b;--sh:none;--sh2:none;color-scheme:dark}
+:root[data-theme="purple"]{--bg:#110c1b;--card:#1b1428;--card2:#221a32;--ink:#f2ecfb;--mut:#b2a5c8;--line:#33284a;--g:#7a45ee;--g2:#6232d6;--gt:#c4a6ff;--gs:#2b1d48;--map:#17111f;--on:#fff;--red:#c4332b;--sh:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.2);--sh2:0 12px 28px -8px rgba(0,0,0,.6);color-scheme:dark}
+:root[data-theme="ocean"]{--bg:#0a111f;--card:#111a2d;--card2:#172339;--ink:#e8eefb;--mut:#9aabc8;--line:#23304d;--g:#2563eb;--g2:#1d4ed8;--gt:#8db8ff;--gs:#13254a;--map:#0f1729;--on:#fff;--red:#c4332b;--sh:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.2);--sh2:0 12px 28px -8px rgba(0,0,0,.6);color-scheme:dark}
+:root[data-theme="lavender"]{--bg:#f4f1fb;--card:#ffffff;--card2:#f8f6fd;--ink:#211a32;--mut:#665b7d;--line:#e5ddf3;--g:#7c4dff;--g2:#5b2fd6;--gt:#5b2fd6;--gs:#eee6ff;--map:#fbfaff;--on:#fff;--red:#c4332b;--sh:0 1px 2px rgba(15,29,23,.04),0 4px 14px rgba(15,29,23,.05);--sh2:0 12px 28px -8px rgba(15,29,23,.35);color-scheme:light}
+:root[data-theme="sepia"]{--bg:#f3eadb;--card:#fbf6ec;--card2:#f4ead8;--ink:#3a2e21;--mut:#75664f;--line:#e3d5bd;--g:#a3561a;--g2:#8a4710;--gt:#8a4710;--gs:#f4e1c6;--map:#fbf6ec;--on:#fff;--red:#c0392b;--sh:0 1px 2px rgba(15,29,23,.04),0 4px 14px rgba(15,29,23,.05);--sh2:0 12px 28px -8px rgba(15,29,23,.35);color-scheme:light}
+:root[data-theme="contrast"]{--bg:#000000;--card:#000000;--card2:#111111;--ink:#ffffff;--mut:#f2f2f2;--line:#ffffff;--g:#ffd400;--g2:#ffe14d;--gt:#ffd400;--gs:#332b00;--map:#000000;--on:#000;--red:#c4332b;--sh:none;--sh2:none;color-scheme:dark}
 html.rm *{animation:none!important;transition:none!important}
 html.ts-l .panel>*:not(.mapcard),html.ts-l nav button,html.ts-l .cfgin{zoom:1.15}
 html.ts-x .panel>*:not(.mapcard),html.ts-x nav button,html.ts-x .cfgin{zoom:1.3}
@@ -874,7 +874,24 @@ function relabelMap(){m.querySelectorAll(":scope > g > text").forEach(tx=>{const
 function bigMap(on){const c=$("#mapcard"),b=$("#mapx");c.classList.toggle("full",on);b.setAttribute("aria-pressed",on);b.setAttribute("aria-label",on?t("mapSmall"):t("mapBig"))}
 $("#mapx").onclick=()=>bigMap(!$("#mapcard").classList.contains("full"));
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#mapcard").classList.contains("full"))bigMap(false)});
-function setRoute(ts,end,mode){buzz(40);route={ts:mode==="list"?order(pos,ts):ts,end,mode};renderMap(true);tab("mapa")}
+/* ordem das paradas: começa pelo "mais perto primeiro" e depois melhora trocando trechos (2-opt) e
+   mudando paradas de lugar (or-opt), contando a ida até o caixa no fim */
+const DC=new Map();
+function dist(a,b){const k=a.x+","+a.y+"|"+b.x+","+b.y;let v=DC.get(k);if(v===undefined){v=len(sp(a,b));DC.set(k,v);DC.set(b.x+","+b.y+"|"+a.x+","+a.y,v)}return v}
+function orderBest(s,ts,end){const n=ts.length;if(n<3||n>60)return order(s,ts);
+ const pts=[s,...ts];if(end)pts.push(CK);const N=pts.length,E=end?N-1:-1,D=pts.map(()=>new Array(N).fill(0));
+ for(let i=0;i<N;i++)for(let j=i+1;j<N;j++)D[i][j]=D[j][i]=dist(pts[i],pts[j]);
+ let rem=ts.map((_,i)=>i+1),t=[],c=0;while(rem.length){let bi=0;rem.forEach((k,i)=>{if(D[c][k]<D[c][rem[bi]])bi=i});c=rem.splice(bi,1)[0];t.push(c)}
+ const cost=a=>{let x=0,p=0;for(const k of a){x+=D[p][k];p=k}return end?x+D[p][E]:x};
+ const node=i=>i<0?0:i<t.length?t[i]:(end?E:-1),dd=(a,b)=>a<0||b<0?0:D[a][b];
+ for(let loop=0,better=true;better&&loop<60;loop++){better=false;
+  for(let i=0;i<n-1;i++)for(let j=i+1;j<n;j++){const a=node(i-1),b=t[i],c2=t[j],e=node(j+1);
+   if(dd(a,c2)+dd(b,e)-dd(a,b)-dd(c2,e)<-1e-6){t=t.slice(0,i).concat(t.slice(i,j+1).reverse(),t.slice(j+1));better=true}}
+  if(n<=30)for(let L=1;L<=3;L++)for(let i=0;i+L<=n;i++){const seg=t.slice(i,i+L),rest=t.slice(0,i).concat(t.slice(i+L)),base=cost(t);
+   for(let p=0;p<=rest.length;p++){if(p===i)continue;for(const sg of [seg,seg.slice().reverse()]){const cand=rest.slice(0,p).concat(sg,rest.slice(p));
+    if(cost(cand)<base-1e-6){t=cand;better=true;break}}if(better)break}if(better)break}}
+ return t.map(k=>pts[k])}
+function setRoute(ts,end,mode){buzz(40);route={ts:mode==="list"?orderBest(pos,ts,true):ts,end,mode};renderMap(true);tab("mapa")}
 function renderMap(anim){const g=$("#guide"),st=$("#steps");st.innerHTML="";$("#how").innerHTML="";arriveFn=null;
  $("#stepsT").hidden=true;
  const card=(small,big,meta,extra)=>`<div class="go"><small>${small}</small><b>${big}</b>${meta?'<div class="m">'+meta+"</div>":""}${extra||""}</div>`;
@@ -895,7 +912,7 @@ function renderMap(anim){const g=$("#guide"),st=$("#steps");st.innerHTML="";$("#
  g.innerHTML=card(route.mode==="list"?t("next",ts.length):t("prod"),pn(t0),chip("pin",trLoc(t0.loc))+chip("walk",t("about",d))+chip("tag",money(t0.pr))+(kq>1?chip("cart",t("takeN",kq)):""));
  const ins=instruct(pos,t0);showHow(ins);const msg=nameFix((route.mode==="list"?t("now"):t("letsgo"))+pn(t0)+". "+(kq>1?t("takeNs",kq):"")+trLoc(t0.loc)+". "+human(ins).join(". ")+".");if(anim)say(msg);else lastSay=msg;paintVoice();
  arriveBtn(()=>{pos=at(t0);const k=inList(t0);if(k)k.done=true;
-  if(route.mode==="list"){const left=list.filter(x=>!x.done).map(x=>x.p);route={ts:order(pos,left),end:true,mode:"list"}}else route={ts:[],end:false,mode:"single"};renderAll();renderMap(true);if(!route.ts.length&&route.mode==="single"){g.innerHTML=card(t("youArr"),pn(t0),chip("check",t("another")))}});
+  if(route.mode==="list"){const left=list.filter(x=>!x.done).map(x=>x.p);route={ts:orderBest(pos,left,true),end:true,mode:"list"}}else route={ts:[],end:false,mode:"single"};renderAll();renderMap(true);if(!route.ts.length&&route.mode==="single"){g.innerHTML=card(t("youArr"),pn(t0),chip("check",t("another")))}});
  if(ts.length>1||route.end){$("#stepsT").hidden=false;
   ts.forEach((x,i)=>{const l=document.createElement("li");if(!i)l.className="n";l.innerHTML=`<div>${pn(x)}<small>${trLoc(x.loc)} · ${tref(x.ref)}</small></div>`;st.appendChild(l)});
   if(route.end){const l=document.createElement("li");l.className="ck";l.textContent=t("then");st.appendChild(l)}}}
